@@ -1,11 +1,21 @@
-# Cloudflare Pages project for the Full Plate marketing website.
-# Separate from the BURGER-DROP app (app.burger-drop.com) — do not merge.
+# Full Plate marketing website: a Cloudflare Worker with static assets.
+# Separate from the BURGER-DROP app (app.burger-drop.com). Do not merge.
 name = "full-plate-website"
-pages_build_output_dir = "./public"
+main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
-[vars]
-# Where demo requests are sent, and who they're from (must be on a domain verified in Resend).
-# Replace these, then add RESEND_API_KEY as a secret:  npx wrangler pages secret put RESEND_API_KEY
-DEMO_TO_EMAIL = "hasan@example.com"
-DEMO_FROM_EMAIL = "Full Plate <demo@fullplate.co.uk>"
+# Keep variables set in the Cloudflare dashboard when this deploys.
+keep_vars = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+run_worker_first = ["/api/*"]
+
+# Demo form settings: add these in the dashboard
+# (Workers & Pages > full-plate-website > Settings > Variables and secrets):
+#   RESEND_API_KEY   secret
+#   DEMO_TO_EMAIL    where enquiries go
+#   DEMO_FROM_EMAIL  e.g. "Full Plate <demo@fullplate.co.uk>"

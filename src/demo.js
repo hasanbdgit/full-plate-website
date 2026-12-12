@@ -1,7 +1,7 @@
-// Cloudflare Pages Function: POST /api/demo
+// POST /api/demo handler (called from src/worker.js)
 // Emails a "Book a demo" enquiry to Hasan using Resend (https://resend.com).
 //
-// Set these in Cloudflare: Pages project > Settings > Variables and secrets
+// Set these in Cloudflare: Workers & Pages > full-plate-website > Settings > Variables and secrets
 //   RESEND_API_KEY   (secret)  API key from Resend
 //   DEMO_TO_EMAIL               where enquiries go, e.g. hasan@yourdomain
 //   DEMO_FROM_EMAIL             a sender on a domain verified in Resend, e.g. "Full Plate <demo@fullplate.co.uk>"

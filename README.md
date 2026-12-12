@@ -1,6 +1,6 @@
 # Full Plate website
 
-The Full Plate marketing site: plain HTML, CSS and JavaScript, plus one Cloudflare Pages Function for the "Book a demo" form. There's no build step.
+The Full Plate marketing site: plain HTML, CSS and JavaScript, served as a Cloudflare Worker with static assets, plus a small Worker script for the "Book a demo" form. There's no build step.
 
 This is its own project. It doesn't share code, settings or a database with the BURGER-DROP app (app.burger-drop.com).
 
@@ -20,28 +20,18 @@ public/                  everything Cloudflare serves
   assets/fonts/          Chillax (self-hosted, ITF Free Font License 2.0)
   assets/logos/          Logos from the v4 logo pack
   _headers               Security headers and caching
-functions/api/demo.js    Sends demo requests by email (POST /api/demo)
-wrangler.toml            Cloudflare Pages settings
+src/worker.js            Sends /api/* to the form handler; everything else is served from public/
+src/demo.js              Sends demo requests by email (POST /api/demo)
+wrangler.toml            Cloudflare Worker settings
 ```
 
-Cloudflare Pages serves `product.html` at `/product` automatically, so links use clean URLs.
+Cloudflare serves `product.html` at `/product` automatically, so links use clean URLs.
 
-## Put it live
-
-### Option A: from GitHub (recommended)
-1. Put this folder in a new GitHub repository (for example `full-plate-website`).
-2. In Cloudflare: **Workers & Pages > Create > Pages > Connect to Git**, and pick the repository.
-3. Build settings: framework **None**, build command **empty**, output directory **public**.
-4. Deploy. Every push to `main` then goes live by itself.
-
-### Option B: upload from your computer
-```
-npx wrangler login
-npx wrangler pages deploy public --project-name full-plate-website
-```
+## How it goes live
+The Cloudflare project **full-plate-website** (Workers & Pages) is connected to this GitHub repository. Every push to `main` builds and deploys by itself (deploy command `npx wrangler deploy`, no build command). Check progress under the project's **Deployments** tab.
 
 ### Add your domain
-Pages project > **Custom domains** > add the domain once it's chosen (for example fullplate.co.uk).
+Workers & Pages > full-plate-website > **Settings > Domains & Routes** > add the domain once it's chosen (for example fullplate.co.uk).
 
 ## Set up the demo form
 
@@ -49,11 +39,11 @@ The form emails each enquiry to you using Resend (free for low volumes).
 
 1. Sign up at resend.com and verify the website's domain (it gives you DNS records to add in Cloudflare).
 2. Create an API key.
-3. In the Pages project: **Settings > Variables and secrets**, add:
+3. In Workers & Pages > full-plate-website: **Settings > Variables and secrets**, add:
    - `RESEND_API_KEY` (type: secret), the key from step 2
    - `DEMO_TO_EMAIL`, where enquiries go (several addresses can be separated by commas)
    - `DEMO_FROM_EMAIL`, for example `Full Plate <demo@fullplate.co.uk>` (must be on the verified domain)
-4. Redeploy, then send a test enquiry from /demo.
+4. Send a test enquiry from /demo. (`keep_vars = true` in wrangler.toml means deploys never wipe these settings.)
 
 Until those are set, the form shows "Our form isn't set up yet" instead of losing the enquiry quietly.
 The form has a hidden honeypot field to stop simple spam bots. If spam becomes a problem, add Cloudflare Turnstile.
