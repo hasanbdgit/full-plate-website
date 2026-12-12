@@ -160,3 +160,56 @@
     row.classList.add('anim');
   });
 })();
+
+/* ---------- Hero app tour: Checks, Rota, Training, Team pulse ---------- */
+(function () {
+  var tabs = document.querySelector('.hero-tabs'), art = document.querySelector('.hero-art');
+  if (!tabs || !art) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var panes = art.querySelectorAll('.pane'), card = art.querySelector('.stat-card');
+  var order = ['checks', 'rota', 'training', 'pulse'];
+  var sq = function (cls) { return '<div class="sites">' + cls.map(function (c, i) { return '<i' + (c ? ' class="' + c + '"' : '') + ' style="--i:' + i + '"></i>'; }).join('') + '</div>'; };
+  var cards = {
+    checks: '<div class="label">Checklists completed today</div><div class="big tnum">92%</div>' + sq(['', '', '', '', '', 'w', 'e']) + '<div class="foot">7 sites · updated 07:42</div>',
+    rota: '<div class="label">Labour this week</div><div class="big tnum">23.8%</div><div class="target"><span style="width:0"></span><i style="left:83%"></i></div><div class="foot">Target 25% · on track</div>',
+    training: '<div class="label">Training up to date</div><div class="big tnum">96%</div>' + sq(['', '', '', '', '', '', 'w']) + '<div class="foot">Across 7 sites</div>',
+    pulse: '<div class="label">Team mood this week</div><div class="big tnum">8.2<small style="font-size:20px">/10</small></div><div class="foot">7 sites · anonymous check-ins</div>'
+  };
+  var current = 'checks', timer = null, stopped = false;
+  function show(name, fromUser) {
+    if (name === current) return;
+    current = name;
+    panes.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-pane') === name); });
+    tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-pane') === name ? 'true' : 'false'); });
+    var inner = card.firstElementChild;
+    card.classList.add('swap');
+    setTimeout(function () {
+      inner.innerHTML = cards[name];
+      card.classList.remove('swap');
+      var bar = inner.querySelector('.target span');
+      if (bar) setTimeout(function () { bar.style.width = '79%'; }, still ? 0 : 60);
+      var rows = inner.querySelector('.sites'); if (rows && !still) rows.classList.add('anim');
+    }, still ? 0 : 250);
+    if (fromUser) { stopped = true; clearInterval(timer); }
+  }
+  tabs.hidden = false;
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('button[data-pane]'); if (b) show(b.getAttribute('data-pane'), true); });
+  tabs.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var i = order.indexOf(current) + (e.key === 'ArrowRight' ? 1 : -1);
+    var next = order[(i + order.length) % order.length]; show(next, true);
+    tabs.querySelector('[data-pane="' + next + '"]').focus();
+  });
+  if (still) return;
+  // let the checklist play out, then tour the other screens; pause while the pointer is over the phone
+  var paused = false;
+  art.addEventListener('mouseenter', function () { paused = true; });
+  art.addEventListener('mouseleave', function () { paused = false; });
+  setTimeout(function () {
+    if (stopped) return;
+    timer = setInterval(function () {
+      if (paused || stopped || document.hidden) return;
+      show(order[(order.indexOf(current) + 1) % order.length]);
+    }, 4500);
+  }, 6000);
+})();

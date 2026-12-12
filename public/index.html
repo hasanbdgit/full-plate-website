@@ -48,9 +48,11 @@
       <div class="btn-row"><a class="btn btn-primary" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/product">See how it works</a></div>
       <div class="proof"><span><strong>Replace six apps</strong> with one</span><span><strong>Changes ship</strong> in days</span><span><strong>Your brand</strong>, your colours</span></div>
     </div>
-    <div class="hero-art"><div class="hero-disc" aria-hidden="true"></div><div class="phone" role="img" aria-label="Full Plate app on a phone showing an opening checklist, 2 of 5 tasks done, with a freezer temperature out of range">
+    <div class="hero-art"><div class="hero-disc" aria-hidden="true"></div><div class="phone" role="img" aria-label="The Full Plate app on a phone: opening checklists, rotas built on sales forecasts, staff training and a weekly team check-in">
   <div class="screen" aria-hidden="true">
     <div class="app-top"><img src="/assets/logos/full-plate-horizontal-small-colour.svg" alt=""><span class="avatar">JM</span></div>
+    <div class="panes">
+      <div class="pane on" data-pane="checks">
     <div class="app-meta">Shoreditch · Wed 2 Dec</div>
     <div class="app-title">Opening checklist</div>
     <div class="progress"><div class="progress-row"><span>2 of 5 done</span><span>Due 08:00</span></div><div class="bar"><span></span></div></div>
@@ -61,12 +63,47 @@
     <div class="task alert"><span class="tick bad" aria-hidden="true">!</span><div><b>Freezer temperature</b><small>−14°C logged · out of range</small></div></div>
     <div class="alert-note"><b>Freezer is out of range.</b> Move stock to Freezer 2 and tell your manager.</div>
     <div class="app-btn">Complete next task</div>
+      </div>
+      <div class="pane" data-pane="rota">
+        <div class="app-meta">Shoreditch · Week of 7 Dec</div><div class="app-title">Rota</div>
+        <div class="fc-card"><div class="fc-row"><span>Forecast sales</span><b>£18,400</b></div>
+          <div class="fc-bars" aria-hidden="true"><i style="--h:42%"></i><i style="--h:48%"></i><i style="--h:55%"></i><i style="--h:63%"></i><i style="--h:88%"></i><i style="--h:100%"></i><i style="--h:71%"></i></div>
+          <div class="fc-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div class="fc-row lab"><span>Labour</span><b class="ok">23.8% <small>target 25%</small></b></div></div>
+        <div class="shift"><span class="who">JM</span><div><b>Jordan M · Grill</b><small>Fri 11:00–19:00</small></div></div>
+        <div class="shift"><span class="who">AK</span><div><b>Aisha K · Front</b><small>Fri 12:00–20:30</small></div></div>
+        <div class="shift open"><span class="who">+</span><div><b>Open shift · Kitchen</b><small>Fri 17:00–23:00</small></div></div>
+        <div class="app-btn">Publish rota</div>
+      </div>
+      <div class="pane" data-pane="training">
+        <div class="app-meta">Your training</div><div class="app-title">Training</div>
+        <div class="course"><span class="cbadge ok">✓</span><div><b>Allergen awareness</b><small>Passed 92% · certificate saved</small></div></div>
+        <div class="course"><span class="cbadge prog">3/5</span><div><b>Food safety Level 2</b><small>Lesson 3 of 5</small><div class="cbar"><span style="width:60%"></span></div></div></div>
+        <div class="course"><span class="cbadge due">9d</span><div><b>Health and safety</b><small>Due in 9 days</small></div></div>
+        <div class="course"><span class="cbadge warn">!</span><div><b>Customer service</b><small class="w">Refresher due soon</small></div></div>
+        <div class="app-btn">Continue course</div>
+      </div>
+      <div class="pane" data-pane="pulse">
+        <div class="app-meta">Weekly check-in · anonymous</div><div class="app-title">How’s work been this week?</div>
+        <div class="faces"><span>😣</span><span>🙁</span><span>😐</span><span class="on">🙂</span><span>😄</span></div>
+        <div class="comment">Anything to add? (optional)</div>
+        <div class="score-card"><div class="fc-row"><span>Shoreditch this week</span><b>8.2<small>/10</small></b></div>
+          <div class="fc-bars mood" aria-hidden="true"><i style="--h:62%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:71%"></i><i style="--h:74%"></i><i style="--h:78%"></i><i style="--h:82%"></i></div>
+          <small class="up">Up 0.4 on last week</small></div>
+        <div class="app-btn">Send</div>
+      </div>
+    </div>
   </div>
-</div><div class="stat-card" role="img" aria-label="Checklists completed today: 92% across 7 sites">
+</div><div class="stat-card" aria-hidden="true">
   <div aria-hidden="true"><div class="label">Checklists completed today</div><div class="big tnum">92%</div>
   <div class="sites"><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="e"></i></div>
   <div class="foot">7 sites · updated 07:42</div></div>
-</div></div>
+</div><div class="hero-tabs" role="tablist" aria-label="App screens" hidden>
+      <button type="button" role="tab" data-pane="checks" aria-selected="true">Checks</button>
+      <button type="button" role="tab" data-pane="rota" aria-selected="false">Rota</button>
+      <button type="button" role="tab" data-pane="training" aria-selected="false">Training</button>
+      <button type="button" role="tab" data-pane="pulse" aria-selected="false">Team pulse</button>
+    </div></div>
   </div>
 </section>
 
