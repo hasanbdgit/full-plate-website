@@ -1,0 +1,11 @@
+# Cloudflare Pages project for the Full Plate marketing website.
+# Separate from the BURGER-DROP app (app.burger-drop.com) — do not merge.
+name = "full-plate-website"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Where demo requests are sent, and who they're from (must be on a domain verified in Resend).
+# Replace these, then add RESEND_API_KEY as a secret:  npx wrangler pages secret put RESEND_API_KEY
+DEMO_TO_EMAIL = "hasan@example.com"
+DEMO_FROM_EMAIL = "Full Plate <demo@fullplate.co.uk>"

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a demo · Full Plate</title>
+<meta name="description" content="Book a 30-minute demo of Full Plate, the all-in-one operations app for multi-site hospitality groups.">
+<meta name="theme-color" content="#2B1650">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Full Plate">
+<meta property="og:title" content="Book a demo · Full Plate">
+<meta property="og:description" content="Book a 30-minute demo of Full Plate, the all-in-one operations app for multi-site hospitality groups.">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Full Plate home"><img src="/assets/logos/full-plate-horizontal-colour.svg" alt="Full Plate" width="200" height="39"></a>
+    <nav aria-label="Main"><ul class="nav-links"><li><a href="/product">Product</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About & security</a></li></ul></nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/demo">Book a demo</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu"><a href="/product">Product</a><a href="/pricing">Pricing</a><a href="/about">About & security</a><a class="btn btn-primary" href="/demo">Book a demo</a></div>
+</header>
+<main id="main">
+
+<section class="page-head" style="padding-bottom:24px"><div class="wrap">
+  <span class="badge">30 minutes, no pressure</span>
+  <h1>Book a demo.</h1>
+  <p class="lead">Tell us a little about your group and we’ll be in touch to find a time.</p>
+</div></section>
+
+<section style="padding-top:16px"><div class="wrap demo-grid">
+  <div>
+    <h2 style="font-size:28px">What happens next</h2>
+    <ol class="steps">
+      <li><b>We get in touch</b><span>Usually within one working day, to find a time that suits you.</span></li>
+      <li><b>We show you Full Plate</b><span>Running on a real multi-site operation: checks, training, the dashboard and more.</span></li>
+      <li><b>We plan your pilot</b><span>If it’s right for you, we set up a 3-month pilot at half price, with free setup.</span></li>
+    </ol>
+  </div>
+  <div class="form-card">
+    <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+    <form id="demo-form" action="/api/demo" method="post" novalidate>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" required maxlength="160"></div>
+      <div class="field-row">
+        <div class="field"><label for="sites">Number of sites</label><input id="sites" name="sites" type="number" inputmode="numeric" min="1" max="10000" required></div>
+        <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+      </div>
+      <div class="field"><label for="message">Anything else? <span class="hint">(optional)</span></label><textarea id="message" name="message" maxlength="2000" placeholder="For example, the apps you use today"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-butter" type="submit">Book a demo</button>
+      <p class="form-note">We’ll only use your details to reply to your enquiry. See our <a href="/privacy">privacy notice</a>.</p>
+    </form>
+  </div>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/logos/full-plate-horizontal-reverse.svg" alt="Full Plate" width="200" height="39">
+        <p>Everything on one plate. The all-in-one operations app for multi-site hospitality groups.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/product">Features</a></li><li><a href="/product#dashboard">Dashboard</a></li><li><a href="/product#your-brand">Your brand</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/about#security">Security</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing#pilot">Start a pilot</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>&copy; <span data-year>2026</span> Full Plate. All rights reserved.</span><span>Built by an operator running 7 sites.</span></div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
