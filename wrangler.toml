@@ -1,5 +1,4 @@
 # Full Plate marketing website: a Cloudflare Worker with static assets.
-# Separate from the BURGER-DROP app (app.burger-drop.com). Do not merge.
 name = "full-plate-website"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"

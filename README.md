@@ -2,7 +2,7 @@
 
 The Full Plate marketing site: plain HTML, CSS and JavaScript, served as a Cloudflare Worker with static assets, plus a small Worker script for the "Book a demo" form. There's no build step.
 
-This is its own project. It doesn't share code, settings or a database with the BURGER-DROP app (app.burger-drop.com).
+This is its own project. It doesn't share code, settings or a database with the Full Plate app itself.
 
 ## What's in here
 
