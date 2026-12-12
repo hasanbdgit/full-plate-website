@@ -167,13 +167,15 @@
   if (!tabs || !art) return;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var panes = art.querySelectorAll('.pane'), card = art.querySelector('.stat-card');
-  var order = ['checks', 'rota', 'training', 'pulse'];
+  var order = Array.prototype.map.call(tabs.querySelectorAll('button[data-pane]'), function (b) { return b.getAttribute('data-pane'); });
   var sq = function (cls) { return '<div class="sites">' + cls.map(function (c, i) { return '<i' + (c ? ' class="' + c + '"' : '') + ' style="--i:' + i + '"></i>'; }).join('') + '</div>'; };
   var cards = {
     checks: '<div class="label">Checklists completed today</div><div class="big tnum">92%</div>' + sq(['', '', '', '', '', 'w', 'e']) + '<div class="foot">7 sites · updated 07:42</div>',
     rota: '<div class="label">Labour this week</div><div class="big tnum">23.8%</div><div class="target"><span style="width:0"></span><i style="left:83%"></i></div><div class="foot">Target 25% · on track</div>',
     training: '<div class="label">Training up to date</div><div class="big tnum">96%</div>' + sq(['', '', '', '', '', '', 'w']) + '<div class="foot">Across 7 sites</div>',
-    pulse: '<div class="label">Team mood this week</div><div class="big tnum">8.2<small style="font-size:20px">/10</small></div><div class="foot">7 sites · anonymous check-ins</div>'
+    dashboard: '<div class="label">Sales this week</div><div class="big tnum">£48,920</div><div class="foot">Up 6% on last week · all channels</div>',
+    labels: '<div class="label">Labels printed today</div><div class="big tnum">64</div><div class="foot">Use-by and allergens on every label</div>',
+    pulse: '<div class="label">Team mood this week</div><div class="big tnum">7.9<small style="font-size:20px">/10</small></div><div class="foot">7 sites · anonymous check-ins</div>'
   };
   var current = 'checks', timer = null, stopped = false;
   function show(name, fromUser) {
@@ -181,7 +183,7 @@
     current = name;
     panes.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-pane') === name); });
     tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-pane') === name ? 'true' : 'false'); });
-    art.querySelectorAll('.hb-nav [data-pane]').forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-pane') === name); });
+    art.querySelectorAll('.ab-menu [data-pane]').forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-pane') === name); });
     var inner = card.firstElementChild;
     card.classList.add('swap');
     setTimeout(function () {
