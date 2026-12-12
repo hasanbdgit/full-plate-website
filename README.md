@@ -60,3 +60,9 @@ The form has a hidden honeypot field to stop simple spam bots. If spam becomes a
 ## Editing
 - Text: edit the HTML files directly. The header and footer are repeated in each page, so change all seven if you change the menu.
 - Colours and type follow brand guidelines v4: pink and magenta only in the hero disc and logo, Butter only for the main call to action, status colours only inside product mockups.
+
+## Caching
+Style and script links carry a version (`site.css?v=…`, `site.js?v=…`). After changing `site.css` or `site.js`, update the version in every page so browsers fetch the new file at once:
+```
+python3 -c "import re,hashlib,pathlib;c=hashlib.sha1(open('public/assets/css/site.css','rb').read()).hexdigest()[:8];j=hashlib.sha1(open('public/assets/js/site.js','rb').read()).hexdigest()[:8];[f.write_text(re.sub(r'site\.js(\?v=\w+)?','site.js?v='+j,re.sub(r'site\.css(\?v=\w+)?','site.css?v='+c,f.read_text()))) for f in pathlib.Path('public').glob('*.html')]"
+```
