@@ -51,7 +51,7 @@ The form has a hidden honeypot field to stop simple spam bots. If spam becomes a
 ## Check before launch
 - **Domain:** not chosen yet. Add it under Custom domains and update `DEMO_FROM_EMAIL`.
 - **Trademark:** get a professional clearance search done before launch, as the brand guidelines say.
-- **Coming soon labels:** rotas, labelling, stock, payroll export and the Claude/ChatGPT connector are marked "Coming soon". Remove the label (`<span class="soon">`) from each one as it ships.
+- **Coming soon label:** only the Claude/ChatGPT connector is marked "Coming soon" (on the home and product pages). Remove the `<span class="soon">` label when it ships.
 - **Wording that I assumed (please confirm):** "Prices exclude VAT", "no per-user fees / unlimited team members", the pilot including manager training, help moving off current apps, and replying "within one working day".
 - **£660+ comparison:** described as an estimate from published list prices, December 2026. Keep the workings in case anyone asks.
 - **Privacy notice:** a short plain-English draft. Add the registered company name and a contact address once the new company is formed, and have it checked.
