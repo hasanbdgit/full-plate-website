@@ -79,7 +79,7 @@
       var fp = 0;
       for (var i = 1; i <= n; i++) {
         var band = i <= 9 ? 249 : i <= 24 ? 219 : 179;
-        fp += founding ? Math.min(199, band) : band;
+        fp += founding ? 149 : band;
       }
       box.querySelector('[data-calc=fp]').textContent = money(fp);
       box.querySelector('[data-calc=save]').textContent = money((660 * n - fp) * 12) + '+';
@@ -181,6 +181,7 @@
     current = name;
     panes.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-pane') === name); });
     tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-pane') === name ? 'true' : 'false'); });
+    art.querySelectorAll('.hb-nav [data-pane]').forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-pane') === name); });
     var inner = card.firstElementChild;
     card.classList.add('swap');
     setTimeout(function () {

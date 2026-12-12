@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=1025a0d2">
+<link rel="stylesheet" href="/assets/css/site.css?v=b20f731b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +48,57 @@
       <div class="btn-row"><a class="btn btn-primary" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/product">See how it works</a></div>
       <div class="proof"><span><strong>Replace six apps</strong> with one</span><span><strong>Changes ship</strong> in days</span><span><strong>Your brand</strong>, your colours</span></div>
     </div>
-    <div class="hero-art"><div class="hero-disc" aria-hidden="true"></div><div class="phone" role="img" aria-label="The Full Plate app on a phone: opening checklists, rotas built on sales forecasts, staff training and a weekly team check-in">
+    <div class="hero-art"><div class="hero-disc" aria-hidden="true"></div><div class="hero-browser" role="img" aria-label="The Full Plate dashboard on a laptop: checks across every site, rotas built on sales forecasts, training and team pulse">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hb" aria-hidden="true">
+        <div class="hb-nav"><img src="/assets/logos/full-plate-horizontal-reverse.svg" alt="">
+          <a data-pane="checks" class="on">Checklists</a><a data-pane="rota">Rota</a><a data-pane="training">Training</a><a data-pane="pulse">Team pulse</a><a>Labels</a><a>SOPs</a></div>
+        <div class="hb-main"><div class="panes">
+          <div class="pane on" data-pane="checks">
+            <div class="hb-head"><h4>Today across 7 sites</h4><span class="btn btn-butter">Run an audit</span></div>
+            <div class="hb-tiles"><div class="dt"><div class="k">Checks completed</div><div class="v hl">92%</div></div><div class="dt"><div class="k">Overdue</div><div class="v">2</div></div><div class="dt"><div class="k">Temperature alerts</div><div class="v">1</div></div></div>
+            <div class="site-table">
+              <div class="site-row"><span>Site</span><span>Opening</span><span>Midday</span><span>Status</span></div>
+              <div class="site-row"><span>Shoreditch</span><span class="tnum">5 of 5</span><span class="tnum">2 of 3</span><span class="pill err">&#9888; Freezer out of range</span></div>
+              <div class="site-row"><span>Leeds</span><span class="tnum">5 of 5</span><span class="tnum">3 of 3</span><span class="pill ok">&#10003; Done</span></div>
+              <div class="site-row"><span>Manchester</span><span class="tnum">4 of 5</span><span class="tnum">1 of 3</span><span class="pill warn">&#9650; Due soon</span></div>
+              <div class="site-row"><span>Bristol</span><span class="tnum">5 of 5</span><span class="tnum">3 of 3</span><span class="pill ok">&#10003; Done</span></div>
+            </div>
+          </div>
+          <div class="pane" data-pane="rota">
+            <div class="hb-head"><h4>Rota · Shoreditch · w/c 7 Dec</h4><span class="btn btn-butter">Publish rota</span></div>
+            <div class="hb-tiles"><div class="dt"><div class="k">Forecast sales</div><div class="v">£18,400</div></div><div class="dt"><div class="k">Wage cost incl. NI</div><div class="v">£4,380</div></div><div class="dt"><div class="k">Labour</div><div class="v good">23.8%</div><div class="s">target 25%</div></div></div>
+            <div class="hb-week">
+              <div class="wk-row wk-days"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              <div class="wk-row wk-fc"><span>Forecast</span><b style="--h:42%"></b><b style="--h:48%"></b><b style="--h:55%"></b><b style="--h:63%"></b><b style="--h:88%"></b><b style="--h:100%"></b><b style="--h:71%"></b></div>
+              <div class="wk-row"><span>Jordan M</span><i></i><i class="s">11–19</i><i class="s">11–19</i><i></i><i class="s">11–19</i><i class="s">12–20</i><i></i></div>
+              <div class="wk-row"><span>Aisha K</span><i class="s">16–23</i><i></i><i class="s">16–23</i><i class="s">16–23</i><i class="s">12–20</i><i></i><i class="s">12–18</i></div>
+              <div class="wk-row"><span>Open shift</span><i></i><i></i><i></i><i></i><i class="s open">17–23</i><i class="s open">17–23</i><i></i></div>
+            </div>
+          </div>
+          <div class="pane" data-pane="training">
+            <div class="hb-head"><h4>Training</h4><span class="btn btn-ghost">Schedule</span></div>
+            <div class="hb-tiles"><div class="dt"><div class="k">Up to date</div><div class="v hl">96%</div></div><div class="dt"><div class="k">Due this week</div><div class="v">6</div></div><div class="dt"><div class="k">Certificates expiring</div><div class="v">2</div></div></div>
+            <div class="site-table tr">
+              <div class="site-row"><span>Team member</span><span>Allergens</span><span>Food safety L2</span><span>Health &amp; safety</span></div>
+              <div class="site-row"><span>Jordan M</span><span class="pill ok">&#10003; Passed</span><span class="pill ok">&#10003; Passed</span><span class="pill warn">&#9650; Due 9 days</span></div>
+              <div class="site-row"><span>Aisha K</span><span class="pill ok">&#10003; Passed</span><span class="pill info">In progress</span><span class="pill ok">&#10003; Passed</span></div>
+              <div class="site-row"><span>Sam R</span><span class="pill ok">&#10003; Passed</span><span class="pill err">&#9888; Overdue</span><span class="pill ok">&#10003; Passed</span></div>
+              <div class="site-row"><span>Priya D</span><span class="pill ok">&#10003; Passed</span><span class="pill ok">&#10003; Passed</span><span class="pill ok">&#10003; Passed</span></div>
+            </div>
+          </div>
+          <div class="pane" data-pane="pulse">
+            <div class="hb-head"><h4>Team pulse</h4><span class="btn btn-ghost">New survey</span></div>
+            <div class="hb-tiles"><div class="dt"><div class="k">Team mood</div><div class="v hl">8.2<small>/10</small></div><div class="s up">Up 0.4 on last week</div></div><div class="dt"><div class="k">Answered this week</div><div class="v">86%</div></div><div class="dt"><div class="k">Open survey</div><div class="v sm">Shift lengths</div></div></div>
+            <div class="hb-pulse">
+              <div class="pl-chart"><div class="pl-bars"><b style="--h:82%"></b><b style="--h:76%"></b><b style="--h:88%"></b><b style="--h:69%"></b><b style="--h:84%"></b><b style="--h:79%"></b><b style="--h:73%"></b></div>
+                <div class="pl-labels"><span>SHO</span><span>LDS</span><span>BRS</span><span>MAN</span><span>EDI</span><span>NCL</span><span>SUN</span></div></div>
+              <div class="pl-quotes"><p>“More hands on Saturday nights would help.”</p><p>“New starter training has been really good.”</p><small>Anonymous comments</small></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div><div class="phone" role="img" aria-label="The Full Plate app on a phone: opening checklists, rotas built on sales forecasts, staff training and a weekly team check-in">
   <div class="screen" aria-hidden="true">
     <div class="app-top"><img src="/assets/logos/full-plate-horizontal-small-colour.svg" alt=""><span class="avatar">JM</span></div>
     <div class="panes">
@@ -151,7 +201,7 @@
       </div>
       <div class="compare-card after">
         <h3>Full Plate</h3><p style="color:var(--mist)">Every task in one app, with one login and one view of every site.</p>
-        <div class="price tnum">£199 <small>a month, per site, founding price</small></div>
+        <div class="price tnum">£149 <small>a month, per site, founding price</small></div>
         <p style="color:var(--mist)">1 login for every task</p>
         <div class="app-chips"><span>Checklists</span><span>Audits</span><span>Rotas</span><span>Onboarding</span><span>Labelling</span><span>Stock</span><span>Training</span><span>Dashboard</span></div>
         <p class="note">Replace six apps with one.</p>
@@ -170,7 +220,7 @@
         <div class="calc-box fp"><span>Full Plate</span><strong data-calc="fp">£995</strong><small>a month</small></div>
         <div class="calc-box save"><span>You could save</span><strong data-calc="save">£27,660+</strong><small>a year</small></div>
       </div>
-      <p class="note" id="calc-note">Usual stack based on about £660 a month per site at published list prices, December 2026. Full Plate standard price: £249 a site for sites 1 to 9, £219 for sites 10 to 24 and £179 from site 25. Founding price: £199 a site, locked for 12 months. Prices exclude VAT.</p>
+      <p class="note" id="calc-note">Usual stack based on about £660 a month per site at published list prices, December 2026. Full Plate standard price: £249 a site for sites 1 to 9, £219 for sites 10 to 24 and £179 from site 25. Founding price: £149 a site, locked for 12 months. Prices exclude VAT.</p>
     </div>
   </div>
 </section>
@@ -238,7 +288,7 @@
 <section>
   <div class="wrap">
     <div class="section-head center"><span class="eyebrow">Pricing</span><h2>One price per site. Everything included.</h2>
-      <p class="lead">£249 per site, per month for the full bundle, with lower rates as you grow. Founding customers pay £199, locked for 12 months, and start with a half-price pilot.</p></div>
+      <p class="lead">£249 per site, per month for the full bundle, with lower rates as you grow. Founding customers pay £149, locked for 12 months, and start with a half-price pilot.</p></div>
     <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="/pricing">See pricing</a><a class="btn btn-ghost" href="/pricing#pilot">Start a pilot</a></div>
   </div>
 </section>
@@ -264,6 +314,6 @@
     <div class="foot-base"><span>&copy; <span data-year>2026</span> Full Plate. All rights reserved.</span><span>Built by an operator, for operators.</span></div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=529e8f8f" defer></script>
+<script src="/assets/js/site.js?v=89260f7d" defer></script>
 </body>
 </html>
