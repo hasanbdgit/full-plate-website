@@ -61,3 +61,94 @@
       .finally(function () { submit.disabled = false; submit.textContent = 'Book a demo'; });
   });
 })();
+
+/* ---------- Motion: reveals, count-ups, the opening phone, savings calculator ---------- */
+(function () {
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canObserve = 'IntersectionObserver' in window;
+
+  // Savings calculator (works with or without motion)
+  document.querySelectorAll('.calc').forEach(function (box) {
+    var input = box.querySelector('input[type=range]'), out = box.querySelector('output');
+    var money = function (v) { return '£' + v.toLocaleString('en-GB'); };
+    var update = function () {
+      var n = parseInt(input.value, 10) || 1;
+      out.textContent = n + (n === 1 ? ' site' : ' sites');
+      box.querySelector('[data-calc=stack]').textContent = money(660 * n) + '+';
+      box.querySelector('[data-calc=fp]').textContent = money(199 * n);
+      box.querySelector('[data-calc=save]').textContent = money((660 - 199) * 12 * n) + '+';
+      var pct = (n - input.min) / (input.max - input.min) * 100;
+      input.style.setProperty('--fill', pct + '%');
+    };
+    input.addEventListener('input', update); update();
+  });
+
+  if (still || !canObserve) return;
+
+  // Count numbers up when they come into view
+  var countRe = /^([£]?)(\d[\d,]*)(%|\+)?$/;
+  function countUp(el) {
+    var m = el.textContent.trim().match(countRe); if (!m) return;
+    var target = parseInt(m[2].replace(/,/g, ''), 10), start = null, dur = Math.min(1600, 600 + target * 4);
+    el.textContent = m[1] + '0' + (m[3] || '');
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = m[1] + Math.round(target * e).toLocaleString('en-GB') + (m[3] || '');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = Array.prototype.filter.call(
+    document.querySelectorAll('.num strong, .stat-card .big, .dt .v'),
+    function (el) { return countRe.test(el.textContent.trim()); });
+  var countObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { countObs.unobserve(en.target); countUp(en.target); } });
+  }, { threshold: 0.6 });
+  counters.forEach(function (el) { countObs.observe(el); });
+
+  // Fade sections and cards in as they scroll into view (only those below the fold, so nothing flashes)
+  var sel = '.section-head, .tile, .fcard, .edge-card, .num, .plan, .compare-card, .browser, .wl-pair .phone, .faq details, .quote-card, .steps li, .form-card, .calc, .table-wrap, .group-intro, .split > div:first-child, .story > div:first-child';
+  var revObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { revObs.unobserve(en.target); en.target.classList.add('in'); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  var fold = window.innerHeight;
+  document.querySelectorAll(sel).forEach(function (el) {
+    if (el.getBoundingClientRect().top < fold) return;
+    var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(sel); });
+    el.style.setProperty('--d', Math.min(sibs.indexOf(el), 5) * 90 + 'ms');
+    el.classList.add('reveal'); revObs.observe(el);
+  });
+
+  // The opening phone ticks itself off
+  var scr = document.querySelector('.hero .screen');
+  if (scr) {
+    var tasks = Array.prototype.slice.call(scr.querySelectorAll('.task'));
+    var label = scr.querySelector('.progress-row span'), bar = scr.querySelector('.bar span'), note = scr.querySelector('.alert-note');
+    if (tasks.length === 5 && label && bar && note) {
+      var tickSvg = (tasks[0].querySelector('.tick.ok') || {}).innerHTML || '';
+      var subs = tasks.map(function (t) { return t.querySelector('small').textContent; });
+      var done = 0, freezer = tasks[4], fTick = freezer.querySelector('.tick');
+      var setDone = function (n) { done = n; label.textContent = n + ' of 5 done'; bar.style.width = (n / 5 * 100) + '%'; };
+      // start from an empty checklist
+      tasks.slice(0, 4).forEach(function (t) { var k = t.querySelector('.tick'); k.className = 'tick'; k.innerHTML = ''; t.querySelector('small').textContent = 'Due by 08:00'; });
+      freezer.classList.remove('alert'); fTick.className = 'tick'; fTick.textContent = ''; freezer.querySelector('small').textContent = 'Due by 08:00';
+      note.classList.add('hide'); setDone(0);
+      var tick = function (i) { var t = tasks[i], k = t.querySelector('.tick'); k.className = 'tick ok pop'; k.innerHTML = tickSvg; t.querySelector('small').textContent = subs[i]; setDone(done + 1); };
+      var steps = [
+        [700, function () { tick(0); }],
+        [1500, function () { tick(1); }],
+        [2400, function () { freezer.classList.add('alert'); fTick.className = 'tick bad pop'; fTick.textContent = '!'; freezer.querySelector('small').textContent = subs[4]; note.classList.remove('hide'); note.classList.add('show'); }],
+        [3500, function () { tick(2); }],
+        [4300, function () { tick(3); }]
+      ];
+      steps.forEach(function (s) { setTimeout(s[1], s[0]); });
+    }
+  }
+
+  // Site squares on the stat card pop in one by one
+  document.querySelectorAll('.sites').forEach(function (row) {
+    Array.prototype.forEach.call(row.children, function (i, n) { i.style.setProperty('--i', n); });
+    row.classList.add('anim');
+  });
+})();

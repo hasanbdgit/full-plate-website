@@ -120,6 +120,17 @@
         <p class="note">Replace six apps with one.</p>
       </div>
     </div>
+    <div class="calc" id="savings">
+      <div class="calc-head"><label for="calc-sites">How many sites do you run?</label><output id="calc-out" for="calc-sites">5 sites</output></div>
+      <input type="range" id="calc-sites" min="1" max="50" step="1" value="5" aria-describedby="calc-note">
+      <div class="calc-scale" aria-hidden="true"><span>1</span><span>25</span><span>50</span></div>
+      <div class="calc-grid" aria-live="polite">
+        <div class="calc-box"><span>The usual stack</span><strong data-calc="stack">£3,300+</strong><small>a month</small></div>
+        <div class="calc-box fp"><span>Full Plate</span><strong data-calc="fp">£995</strong><small>a month</small></div>
+        <div class="calc-box save"><span>You could save</span><strong data-calc="save">£27,660+</strong><small>a year</small></div>
+      </div>
+      <p class="note" id="calc-note">Usual stack based on about £660 a month per site at published list prices, December 2026. Full Plate at £199 per site, per month. Prices exclude VAT.</p>
+    </div>
   </div>
 </section>
 
