@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=7c44501b">
+<link rel="stylesheet" href="/assets/css/site.css?v=7425c1c2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,29 +47,60 @@
 </div></section>
 
 <section style="padding-top:24px" id="dashboard"><div class="wrap">
-  <div class="browser" role="img" aria-label="Full Plate dashboard showing every site on one screen: checks completed, temperature alerts and site status">
-  <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="dash" aria-hidden="true">
-    <div class="dash-nav"><img src="/assets/logos/full-plate-horizontal-reverse.svg" alt="">
-      <a class="on">Overview</a><a>Checklists</a><a>Audits</a><a>Team</a><a>Training</a><a>Labels</a><a>Stock</a><a>Rotas</a></div>
-    <div class="dash-main">
-      <div class="dash-head"><h4>Good morning, Sam</h4><span class="btn btn-butter">Run an audit</span></div>
-      <div class="dash-tiles">
-        <div class="dt"><div class="k">Checks completed today</div><div class="v hl tnum">92%</div><div class="s">across 7 sites</div></div>
-        <div class="dt"><div class="k">Temperature alerts</div><div class="v tnum">1</div><div class="s">Freezer, Shoreditch</div></div>
-        <div class="dt"><div class="k">Training due this week</div><div class="v tnum">6</div><div class="s">4 legally required</div></div>
-      </div>
-      <div class="site-table">
-        <div class="site-row"><span>Site</span><span>Opening checks</span><span>Last audit</span><span>Status</span></div>
-        <div class="site-row"><span>Shoreditch</span><span class="tnum">4 of 5</span><span>94%</span><span class="pill err">&#9888; Out of range</span></div>
-        <div class="site-row"><span>Leeds</span><span class="tnum">5 of 5</span><span>97%</span><span class="pill ok">&#10003; Done</span></div>
-        <div class="site-row"><span>Manchester</span><span class="tnum">3 of 5</span><span>91%</span><span class="pill warn">&#9650; Due soon</span></div>
-        <div class="site-row"><span>Bristol</span><span class="tnum">5 of 5</span><span>96%</span><span class="pill ok">&#10003; Done</span></div>
+  <div class="product-browser" role="region" aria-label="Example Full Plate screens: use the menu to switch between Today, Rota, Training, Labels, Dashboard and Team pulse">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="ab">
+        <div class="ab-top"><div class="ab-bar"><img src="/assets/logos/full-plate-horizontal-reverse.svg" alt=""><div class="ab-right"><span class="ab-site">Shoreditch ▾</span><span class="ab-user"><b>SM</b>Sam</span></div></div>
+          <nav class="ab-menu"><button type="button" data-pane="checks" class="on" aria-pressed="true">Today</button><a>History</a><button type="button" data-pane="rota" aria-pressed="false">Rota</button><button type="button" data-pane="training" aria-pressed="false">Training</button><button type="button" data-pane="labels" aria-pressed="false">Labels</button><button type="button" data-pane="dashboard" aria-pressed="false">Dashboard</button><button type="button" data-pane="pulse" aria-pressed="false">Team pulse</button><a>SOPs</a><a>Audits</a><a>Actions</a><a>Reports</a><a>Team</a><a>Setup</a></nav></div>
+        <div class="ab-main"><div class="panes">
+          <div class="pane on" data-pane="checks">
+            <div class="ab-head"><div><h4>Shoreditch</h4><small>Sat 12 Dec · Hello Sam</small></div><div class="ab-btns"><span class="chip on">All</span><span class="chip">Kitchen</span><span class="chip">FOH</span><span class="btn btn-ghost">+ Start a check</span></div></div>
+            <div class="ab-kpis"><div class="ab-kpi"><div class="k">Overdue</div><div class="v ">0</div></div><div class="ab-kpi"><div class="k">Due today</div><div class="v warn">5</div></div><div class="ab-kpi"><div class="k">Done of those due so far</div><div class="v good">2<small>/5</small></div></div><div class="ab-kpi"><div class="k">Issues recorded today</div><div class="v ">1</div></div></div>
+            <div class="ab-table t5"><div class="ab-tr th"><span>Site</span><span>Overdue</span><span>Due today</span><span>Done</span><span>Open actions</span></div><div class="ab-tr"><span>Shoreditch <em>viewing</em></span><span>0</span><span>5</span><span>2/5</span><span>1</span></div><div class="ab-tr"><span>Leeds</span><span>0</span><span>5</span><span>5/5</span><span>0</span></div><div class="ab-tr"><span>Manchester</span><span>1</span><span>6</span><span>2/8</span><span>2</span></div><div class="ab-tr"><span>Bristol</span><span>0</span><span>3</span><span>3/3</span><span>0</span></div><div class="ab-tr"><span>Edinburgh</span><span>0</span><span>5</span><span>4/5</span><span>1</span></div></div>
+          </div>
+          <div class="pane" data-pane="rota">
+            <div class="ab-head"><div><h4>Rota · Shoreditch <span class="pill ok">Published</span></h4></div><div class="ab-btns"><span class="chip">‹</span><span class="wk">7–13 Dec</span><span class="chip">›</span></div></div>
+            <div class="ab-kpis"><div class="ab-kpi"><div class="k">Hours</div><div class="v ">230h 50m</div></div><div class="ab-kpi"><div class="k">Forecast sales</div><div class="v ">£12,495</div></div><div class="ab-kpi"><div class="k">Planned wages + NI</div><div class="v ">£2,998</div><small>incl. employer NI</small></div><div class="ab-kpi"><div class="k">Labour % · target 25%</div><div class="v good">23.8%</div><small>on target</small></div></div>
+            <div class="ab-btns row"><span class="btn btn-primary">Publish</span><span class="btn btn-ghost">Copy last week</span><span class="btn btn-ghost">Timesheet</span><span class="btn btn-ghost">Hours for payroll</span></div>
+            <div class="ab-table rota"><div class="ab-tr th"><span>8 people</span><span>Mon 7</span><span>Tue 8</span><span>Wed 9</span><span>Thu 10</span><span>Fri 11</span><span>Sat 12</span><span>Sun 13</span></div>
+              <div class="ab-tr"><span>Sales<small>forecast / actual</small></span><span>£1,359 / £1,402</span><span>£1,461 / £1,488</span><span>£1,543 / £1,537</span><span>£1,522 / £1,560</span><span>£2,174 / £2,301</span><span>£2,517</span><span>£1,919</span></div>
+              <div class="ab-tr"><span>Wages<small>labour % (target 25%)</small></span><span>£318 <i class="g">23.4%</i></span><span>£334 <i class="g">22.9%</i></span><span>£371 <i class="g">24.0%</i></span><span>£360 <i class="g">23.7%</i></span><span>£531 <i class="g">24.4%</i></span><span>£648 <i class="r">25.7%</i></span><span>£436 <i class="g">22.7%</i></span></div>
+              <div class="ab-tr"><span>Hours<small>rota / clocked</small></span><span>28h 50m</span><span>24h 50m</span><span>30h 10m</span><span>29h 30m</span><span>42h 30m</span><span>45h 10m</span><span>29h 50m</span></div></div>
+          </div>
+          <div class="pane" data-pane="training">
+            <div class="ab-head"><div><h4>Training</h4></div><div class="ab-btns"><span class="chip">Courses</span><span class="chip on">Team</span><span class="chip">Schedule</span></div></div>
+            <div class="ab-kpis"><div class="ab-kpi"><div class="k">Overdue</div><div class="v bad">3</div></div><div class="ab-kpi"><div class="k">Due in 7 days</div><div class="v ">2</div></div><div class="ab-kpi"><div class="k">Refreshers due soon</div><div class="v warn">1</div></div><div class="ab-kpi"><div class="k">Done</div><div class="v good">27</div></div></div>
+            <div class="ab-table t6"><div class="ab-tr th"><span>Name</span><span>Harassment</span><span>Allergens</span><span>Health &amp; safety</span><span>Customer service</span><span>Food safety L2</span></div><div class="ab-tr"><span>Jordan M<small>Manager</small></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span></div><div class="ab-tr"><span>Aisha K<small>Team leader</small></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span><span><b class="ic re">↻</b></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span></div><div class="ab-tr"><span>Sam R<small>Crew member</small></span><span><b class="ic bad">!</b></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span><span><b class="ic bad">!</b></span><span><b class="ic na">–</b></span></div><div class="ab-tr"><span>Priya D<small>Crew member</small></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span><span><b class="ic ok">✓</b></span><span><b class="ic bad">!</b></span></div></div>
+          </div>
+          <div class="pane" data-pane="labels">
+            <div class="ab-head"><div><h4>Labels</h4><small>Sunmi label printer · Shoreditch</small></div><div class="ab-btns"><span class="btn btn-ghost">Import products</span></div></div>
+            <div class="ab-split">
+              <div class="ab-table t4"><div class="ab-tr th"><span>Product</span><span>Shelf life</span><span>Allergens</span><span></span></div><div class="ab-tr"><span>Garlic mayo<small>Sauces</small></span><span>Opened 3 days</span><span>Egg, Mustard</span><span><span class="btn btn-primary xs">Print</span></span></div><div class="ab-tr"><span>Brioche buns<small>Bakery</small></span><span>Defrosted 24 hours</span><span>Gluten, Egg, Milk</span><span><span class="btn btn-primary xs">Print</span></span></div><div class="ab-tr"><span>Pickled onions<small>Prep</small></span><span>Opened 5 days</span><span>Sulphites</span><span><span class="btn btn-primary xs">Print</span></span></div><div class="ab-tr"><span>Coleslaw<small>Prep</small></span><span>Made 2 days</span><span>Egg, Mustard, Celery</span><span><span class="btn btn-primary xs">Print</span></span></div></div>
+              <div class="ab-label"><b>GARLIC MAYO</b><span>Opened · Use by</span><strong>Tue 15 Dec 23:59</strong><span>ALLERGENS: EGG, MUSTARD</span><small>Fridge · Made by Sam · 12 Dec 09:14</small></div>
+            </div>
+          </div>
+          <div class="pane" data-pane="dashboard">
+            <div class="ab-head"><div><h4>Dashboard</h4><small>All sites · this week</small></div><div class="ab-btns"><span class="chip">Today</span><span class="chip on">This week</span><span class="chip">Last 4 weeks</span></div></div>
+            <div class="ab-kpis"><div class="ab-kpi"><div class="k">Gross sales</div><div class="v ">£48,920</div><small>+6% on last week</small></div><div class="ab-kpi"><div class="k">Orders</div><div class="v ">2,184</div><small>+4%</small></div><div class="ab-kpi"><div class="k">Average order</div><div class="v ">£22.40</div></div><div class="ab-kpi"><div class="k">Average rating</div><div class="v good">4.6 ★</div></div></div>
+            <div class="ab-split even">
+              <div class="ab-box"><div class="bt">Sales by channel</div>
+                <div class="hbar"><span>In-house</span><i style="--w:92%"></i><b>£21,340</b></div>
+                <div class="hbar"><span>Uber Eats</span><i style="--w:60%"></i><b>£13,880</b></div>
+                <div class="hbar"><span>Deliveroo</span><i style="--w:39%"></i><b>£9,050</b></div>
+                <div class="hbar"><span>Just Eat</span><i style="--w:20%"></i><b>£4,650</b></div></div>
+              <div class="ab-box"><div class="bt">Ratings and operations</div>
+                <div class="rt"><span>Google</span><b>4.6 ★</b></div><div class="rt"><span>Uber Eats</span><b>4.7 ★</b></div><div class="rt"><span>Deliveroo</span><b>4.5 ★</b></div><div class="rt"><span>Order accuracy</span><b>98.9%</b></div><div class="rt"><span>Rider wait</span><b>3m 40s</b></div></div>
+            </div>
+          </div>
+          <div class="pane" data-pane="pulse">
+            <div class="ab-head"><div><h4>Team pulse</h4><small>Anonymous weekly check-ins</small></div><div class="ab-btns"><span class="chip on">Team mood</span><span class="chip">Surveys</span></div></div>
+            <div class="ab-kpis"><div class="ab-kpi"><div class="k">All sites this week</div><div class="v good">7.9<small>/10</small></div></div><div class="ab-kpi"><div class="k">Answers this week</div><div class="v ">29</div></div><div class="ab-kpi"><div class="k">Open survey</div><div class="v sm">Shift lengths</div></div></div>
+            <div class="ab-table t5p"><div class="ab-tr th"><span>Site</span><span>This week (out of 10)</span><span>Answered</span><span>Last week</span><span>Last 13 weeks</span></div><div class="ab-tr"><span>Shoreditch</span><span><i class="g">8.3 ▲0.8</i></span><span>4 of 6</span><span>7.5</span><span><svg viewBox="0 0 120 22" class="spark"><polyline points="0.0,20.0 10.0,17.2 20.0,18.6 30.0,14.5 40.0,15.8 50.0,11.7 60.0,14.5 70.0,10.3 80.0,13.1 90.0,8.9 100.0,11.7 110.0,13.1 120.0,2.0" fill="none" stroke="var(--damson)" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div><div class="ab-tr"><span>Leeds</span><span><i class="g">8.1 ▲0.2</i></span><span>5 of 7</span><span>7.9</span><span><svg viewBox="0 0 120 22" class="spark"><polyline points="0.0,20.0 10.0,17.0 20.0,11.0 30.0,14.0 40.0,8.0 50.0,11.0 60.0,5.0 70.0,8.0 80.0,2.0 90.0,8.0 100.0,5.0 110.0,8.0 120.0,2.0" fill="none" stroke="var(--damson)" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div><div class="ab-tr"><span>Manchester</span><span><i class="a">6.9 ▼0.4</i></span><span>4 of 8</span><span>7.3</span><span><svg viewBox="0 0 120 22" class="spark"><polyline points="0.0,2.0 10.0,4.6 20.0,7.1 30.0,2.0 40.0,9.7 50.0,7.1 60.0,12.3 70.0,4.6 80.0,9.7 90.0,7.1 100.0,12.3 110.0,9.7 120.0,20.0" fill="none" stroke="var(--damson)" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div><div class="ab-tr"><span>Bristol</span><span><i class="g">8.4 ▲0.3</i></span><span>3 of 5</span><span>8.1</span><span><svg viewBox="0 0 120 22" class="spark"><polyline points="0.0,17.0 10.0,14.0 20.0,20.0 30.0,11.0 40.0,14.0 50.0,8.0 60.0,11.0 70.0,14.0 80.0,8.0 90.0,11.0 100.0,5.0 110.0,11.0 120.0,2.0" fill="none" stroke="var(--damson)" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div></div>
+          </div>
+        </div></div>
       </div>
     </div>
-  </div>
-</div>
-  <p class="muted small mt-s center" style="text-align:center">Every site on one screen. Choose the numbers that matter most to you.</p>
+  <p class="muted small mt-s center" style="text-align:center">Every site on one screen. Use the menu to look around.</p>
 </div></section>
 
 <section class="bg-white"><div class="wrap">
@@ -154,6 +185,6 @@
     <div class="foot-base"><span>&copy; <span data-year>2026</span> Full Plate. All rights reserved.</span><span>Built by an operator, for operators.</span></div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=800b990c" defer></script>
+<script src="/assets/js/site.js?v=3646eb7b" defer></script>
 </body>
 </html>

@@ -74,7 +74,10 @@
     var update = function () {
       var n = parseInt(input.value, 10) || 1;
       out.textContent = n + (n === 1 ? ' site' : ' sites');
-      box.querySelector('[data-calc=stack]').textContent = money(660 * n) + '+';
+      // usual stack: list price for small groups, assumed negotiated discounts as groups grow
+      var stack = 0;
+      for (var k = 1; k <= n; k++) stack += k <= 9 ? 660 : k <= 24 ? 580 : 500;
+      box.querySelector('[data-calc=stack]').textContent = money(stack);
       var founding = (box.querySelector('input[name=calc-price]:checked') || {}).value !== 'standard';
       var fp = 0;
       for (var i = 1; i <= n; i++) {
@@ -82,7 +85,7 @@
         fp += founding ? 149 : band;
       }
       box.querySelector('[data-calc=fp]').textContent = money(fp);
-      box.querySelector('[data-calc=save]').textContent = money((660 * n - fp) * 12) + '+';
+      box.querySelector('[data-calc=save]').textContent = money((stack - fp) * 12);
       var pct = (n - input.min) / (input.max - input.min) * 100;
       input.style.setProperty('--fill', pct + '%');
     };
@@ -215,4 +218,16 @@
       show(order[(order.indexOf(current) + 1) % order.length]);
     }, 4500);
   }, 6000);
+})();
+
+/* Product page mockup: the menu switches screens */
+(function () {
+  document.querySelectorAll('.product-browser').forEach(function (box) {
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.ab-menu button[data-pane]'); if (!b) return;
+      var name = b.getAttribute('data-pane');
+      box.querySelectorAll('.ab-menu button[data-pane]').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      box.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-pane') === name); });
+    });
+  });
 })();
