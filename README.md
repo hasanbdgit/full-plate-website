@@ -55,7 +55,7 @@ The form has a hidden honeypot field to stop simple spam bots. If spam becomes a
 - **Wording that I assumed (please confirm):** "Prices exclude VAT", "no per-user fees / unlimited team members", the pilot including manager training, help moving off current apps, and replying "within one working day".
 - **£660+ comparison:** described as an estimate from published list prices, December 2026. Keep the workings in case anyone asks.
 - **Privacy notice:** a short plain-English draft. Add the registered company name and a contact address once the new company is formed, and have it checked.
-- **Security page:** only claims what's in place (separate client data with row-level security, Supabase and Cloudflare, staff PINs). Cyber Essentials Plus and ISO 27001 are shown as "Planned". Update when they're achieved.
+- **Security page:** only claims what's in place (separate client data with row-level security, Supabase and Cloudflare, staff PINs). Add Cyber Essentials Plus or ISO 27001 only once achieved.
 
 ## Editing
 - Text: edit the HTML files directly. The header and footer are repeated in each page, so change all seven if you change the menu.

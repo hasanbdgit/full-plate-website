@@ -303,7 +303,7 @@ td.y{color:var(--damson);font-weight:600}
 .fcard p{color:var(--slate);font-size:16px;line-height:24px}
 
 /* Security */
-.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 @media (max-width:900px){.sec-grid{grid-template-columns:1fr}}
 .status-line{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:16px;padding:5px 12px;border-radius:99px}
 .status-line.now{background:var(--success-t);color:var(--success)}
