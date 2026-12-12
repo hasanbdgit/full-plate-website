@@ -426,3 +426,10 @@ td.y{color:var(--damson);font-weight:600}
 .calc-box.save{background:var(--lilac)}
 .calc-box.save strong{color:var(--damson)}
 .calc .note{font-size:14px;line-height:20px;color:var(--slate);margin-top:18px}
+.calc-toggle{display:inline-flex;gap:4px;background:var(--oat);border-radius:999px;padding:4px;margin-top:24px}
+.calc-toggle label{position:relative;font-size:15px;font-weight:600;color:var(--slate);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.calc-toggle input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.calc-toggle label:has(input:checked){background:var(--white);color:var(--damson);box-shadow:0 1px 3px rgba(26,23,38,.12)}
+.calc-toggle label:has(input:focus-visible){outline:3px solid var(--iris);outline-offset:2px}
+.bands{max-width:640px}
+.bands table{min-width:0}

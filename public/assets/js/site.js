@@ -75,12 +75,20 @@
       var n = parseInt(input.value, 10) || 1;
       out.textContent = n + (n === 1 ? ' site' : ' sites');
       box.querySelector('[data-calc=stack]').textContent = money(660 * n) + '+';
-      box.querySelector('[data-calc=fp]').textContent = money(199 * n);
-      box.querySelector('[data-calc=save]').textContent = money((660 - 199) * 12 * n) + '+';
+      var founding = (box.querySelector('input[name=calc-price]:checked') || {}).value !== 'standard';
+      var fp = 0;
+      for (var i = 1; i <= n; i++) {
+        var band = i <= 9 ? 249 : i <= 24 ? 219 : 179;
+        fp += founding ? Math.min(199, band) : band;
+      }
+      box.querySelector('[data-calc=fp]').textContent = money(fp);
+      box.querySelector('[data-calc=save]').textContent = money((660 * n - fp) * 12) + '+';
       var pct = (n - input.min) / (input.max - input.min) * 100;
       input.style.setProperty('--fill', pct + '%');
     };
-    input.addEventListener('input', update); update();
+    input.addEventListener('input', update);
+    box.querySelectorAll('input[name=calc-price]').forEach(function (r) { r.addEventListener('change', update); });
+    update();
   });
 
   if (still || !canObserve) return;
