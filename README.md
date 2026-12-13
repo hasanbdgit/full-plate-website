@@ -1,6 +1,6 @@
 # Full Plate website
 
-The Full Plate marketing site: plain HTML, CSS and JavaScript, served as a Cloudflare Worker with static assets, plus a small Worker script for the "Book a demo" form. There's no build step.
+The Full Plate marketing site: plain HTML, CSS and JavaScript, served as a Cloudflare Worker with static assets, plus a small Worker script for the waitlist form. There's no build step.
 
 This is its own project. It doesn't share code, settings or a database with the Full Plate app itself.
 
@@ -12,7 +12,7 @@ public/                  everything Cloudflare serves
   product.html           Product (/product)
   pricing.html           Pricing (/pricing)
   about.html             About & security (/about)
-  demo.html              Book a demo form (/demo)
+  waitlist.html          Join the waitlist form (/waitlist; /demo redirects here)
   privacy.html           Privacy notice (/privacy)
   404.html               Page not found
   assets/css/site.css    All styles (brand tokens at the top)
@@ -21,7 +21,7 @@ public/                  everything Cloudflare serves
   assets/logos/          Logos from the v4 logo pack
   _headers               Security headers and caching
 src/worker.js            Sends /api/* to the form handler; everything else is served from public/
-src/demo.js              Sends demo requests by email (POST /api/demo)
+src/demo.js              Sends waitlist sign-ups by email (POST /api/demo)
 wrangler.toml            Cloudflare Worker settings
 ```
 
@@ -33,9 +33,9 @@ The Cloudflare project **full-plate-website** (Workers & Pages) is connected to 
 ### Add your domain
 Workers & Pages > full-plate-website > **Settings > Domains & Routes** > add the domain once it's chosen (for example fullplate.co.uk).
 
-## Set up the demo form
+## Set up the waitlist form
 
-The form emails each enquiry to you using Resend (free for low volumes).
+The form emails each waitlist sign-up to you using Resend (free for low volumes).
 
 1. Sign up at resend.com and verify the website's domain (it gives you DNS records to add in Cloudflare).
 2. Create an API key.
@@ -43,7 +43,7 @@ The form emails each enquiry to you using Resend (free for low volumes).
    - `RESEND_API_KEY` (type: secret), the key from step 2
    - `DEMO_TO_EMAIL`, where enquiries go (several addresses can be separated by commas)
    - `DEMO_FROM_EMAIL`, for example `Full Plate <demo@fullplate.co.uk>` (must be on the verified domain)
-4. Send a test enquiry from /demo. (`keep_vars = true` in wrangler.toml means deploys never wipe these settings.)
+4. Send a test sign-up from /waitlist. (`keep_vars = true` in wrangler.toml means deploys never wipe these settings.)
 
 Until those are set, the form shows "Our form isn't set up yet" instead of losing the enquiry quietly.
 The form has a hidden honeypot field to stop simple spam bots. If spam becomes a problem, add Cloudflare Turnstile.

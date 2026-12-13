@@ -15,8 +15,8 @@
   // Footer year
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // Book a demo form
-  var form = document.getElementById('demo-form');
+  // Waitlist form
+  var form = document.getElementById('waitlist-form');
   if (!form) return;
   var msg = document.getElementById('form-msg');
   var submit = form.querySelector('button[type="submit"]');
@@ -29,7 +29,7 @@
 
   // No-JS fallback lands back here with ?sent=1 or ?error=1
   var q = new URLSearchParams(location.search);
-  if (q.get('sent')) show('ok', 'Thanks. We’ve got your details and we’ll be in touch within one working day.');
+  if (q.get('sent')) show('ok', 'Thanks, you’re on the waitlist. We’ll be in touch before launch about your founding place.');
   if (q.get('error')) show('err', 'Something went wrong sending your details. Please try again.');
 
   form.addEventListener('submit', function (e) {
@@ -52,13 +52,13 @@
       .then(function (res) {
         if (res.ok) {
           form.reset();
-          show('ok', 'Thanks. We’ve got your details and we’ll be in touch within one working day.');
+          show('ok', 'Thanks, you’re on the waitlist. We’ll be in touch before launch about your founding place.');
         } else {
           show('err', (res.d && res.d.error) || 'Something went wrong sending your details. Please try again.');
         }
       })
       .catch(function () { show('err', 'We couldn’t reach the server. Check your connection and try again.'); })
-      .finally(function () { submit.disabled = false; submit.textContent = 'Book a demo'; });
+      .finally(function () { submit.disabled = false; submit.textContent = 'Join the waitlist'; });
   });
 })();
 

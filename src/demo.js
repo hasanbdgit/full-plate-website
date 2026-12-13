@@ -1,5 +1,5 @@
 // POST /api/demo handler (called from src/worker.js)
-// Emails a "Book a demo" enquiry to Hasan using Resend (https://resend.com).
+// Emails a waitlist sign-up to Hasan using Resend (https://resend.com).
 //
 // Set these in Cloudflare: Workers & Pages > full-plate-website > Settings > Variables and secrets
 //   RESEND_API_KEY   (secret)  API key from Resend
@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   const reply = (ok, status, error) => wantsJson
     ? Response.json(ok ? { ok: true } : { ok: false, error }, { status })
-    : Response.redirect(new URL(ok ? '/demo?sent=1' : '/demo?error=1', request.url).toString(), 303);
+    : Response.redirect(new URL(ok ? '/waitlist?sent=1' : '/waitlist?error=1', request.url).toString(), 303);
 
   let form;
   try { form = await request.formData(); }
@@ -42,7 +42,7 @@ export async function onRequestPost({ request, env }) {
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rows = [['Name', data.name], ['Company', data.company], ['Number of sites', data.sites], ['Email', data.email], ['Message', data.message || '(none)']];
-  const html = `<h2 style="font-family:sans-serif">New demo request</h2><table style="font-family:sans-serif;font-size:15px;border-collapse:collapse">${
+  const html = `<h2 style="font-family:sans-serif">New waitlist sign-up</h2><table style="font-family:sans-serif;font-size:15px;border-collapse:collapse">${
     rows.map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#5C5870;vertical-align:top">${k}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join('')
   }</table>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
@@ -54,7 +54,7 @@ export async function onRequestPost({ request, env }) {
       from: env.DEMO_FROM_EMAIL,
       to: env.DEMO_TO_EMAIL.split(',').map((s) => s.trim()),
       reply_to: data.email,
-      subject: `Demo request: ${data.company} (${data.sites} site${data.sites === 1 ? '' : 's'})`.replace(/[\r\n]/g, ' '),
+      subject: `Waitlist:  ${data.company} (${data.sites} site${data.sites === 1 ? '' : 's'})`.replace(/[\r\n]/g, ' '),
       html, text,
     }),
   });

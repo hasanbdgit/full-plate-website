@@ -702,3 +702,4 @@ td.y{color:var(--damson);font-weight:600}
 @media (min-width:621px){.feature-cards{grid-template-columns:repeat(3,1fr)}#switching .feature-cards{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:901px) and (max-width:1100px){.feature-cards{grid-template-columns:repeat(2,1fr)}.feature-cards .fcard:nth-child(3){grid-column:1/-1}}
 .story.single{grid-template-columns:1fr;max-width:820px}
+.founding-note{margin-top:24px;font-size:15px;color:var(--slate)}.founding-note strong{color:var(--damson)}
