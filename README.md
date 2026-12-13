@@ -66,3 +66,12 @@ Style and script links carry a version (`site.css?v=…`, `site.js?v=…`). Afte
 ```
 python3 -c "import re,hashlib,pathlib;c=hashlib.sha1(open('public/assets/css/site.css','rb').read()).hexdigest()[:8];j=hashlib.sha1(open('public/assets/js/site.js','rb').read()).hexdigest()[:8];[f.write_text(re.sub(r'site\.js(\?v=\w+)?','site.js?v='+j,re.sub(r'site\.css(\?v=\w+)?','site.css?v='+c,f.read_text()))) for f in pathlib.Path('public').glob('*.html')]"
 ```
+
+## Product section pages and the shared header and footer
+
+The six product pages (`public/product/*.html`), the Product menu, the footer and the "Every feature at a glance" grid on `/product` are generated:
+
+1. Edit wording in `tools/sections_content.py` (only list features that are in the app; mark others `True` for Coming soon).
+2. Run `python3 tools/build_pages.py`. It rebuilds the section pages, puts the same header and footer on every page, and refreshes the `?v=` cache-busting hashes.
+
+The ROI calculator is `public/roi-calculator.html`; its maths is at the bottom of `public/assets/js/site.js`.

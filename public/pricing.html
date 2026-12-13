@@ -20,14 +20,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=34ddeb41">
+<link rel="stylesheet" href="/assets/css/site.css?v=e5fc5b71">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="top">
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="Full Plate home"><img src="/assets/logos/full-plate-horizontal-colour.svg" alt="Full Plate" width="200" height="39"></a>
-    <nav aria-label="Main"><ul class="nav-links"><li><a href="/product">Product</a></li><li><a href="/pricing" aria-current="page">Pricing</a></li><li><a href="/about">About & security</a></li></ul></nav>
+    <nav aria-label="Main"><ul class="nav-links">
+      <li class="has-menu"><button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-product">Product<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="drop" id="menu-product"><a class="ov" href="/product"><b>Overview</b><span>Every feature at a glance</span></a><a href="/product/labour"><b>Labour &amp; rota</b><span>Rotas built to hit your labour target</span></a><a href="/product/stock"><b>Stock &amp; COGS</b><span>Stock, waste, ordering and food labels</span></a><a href="/product/compliance"><b>Compliance &amp; food safety</b><span>Checks, temperatures, audits and records</span></a><a href="/product/people"><b>People</b><span>Onboarding, training and team mood</span></a><a href="/product/managers"><b>Managers &amp; reporting</b><span>One app, one login and one dashboard</span></a><a href="/product/brand"><b>Your brand &amp; AI</b><span>White-label app and your AI assistant</span></a></div></li>
+      <li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/pricing" aria-current="page">Pricing</a></li><li><a href="/about">About &amp; security</a></li></ul></nav>
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="/waitlist">Join the waitlist</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -35,7 +38,7 @@
       </button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobile-menu"><a href="/product">Product</a><a href="/pricing">Pricing</a><a href="/about">About & security</a><a class="btn btn-primary" href="/waitlist">Join the waitlist</a></div>
+  <div class="mobile-menu" id="mobile-menu"><a href="/product">Product overview</a><div class="m-sub"><a href="/product/labour">Labour &amp; rota</a><a href="/product/stock">Stock &amp; COGS</a><a href="/product/compliance">Compliance &amp; food safety</a><a href="/product/people">People</a><a href="/product/managers">Managers &amp; reporting</a><a href="/product/brand">Your brand &amp; AI</a></div><a href="/roi-calculator">ROI calculator</a><a href="/pricing">Pricing</a><a href="/about">About &amp; security</a><a class="btn btn-primary" href="/waitlist">Join the waitlist</a></div>
 </header>
 <main id="main">
 
@@ -72,7 +75,7 @@
 
 <section class="bg-white"><div class="wrap">
   <div class="section-head"><span class="eyebrow">Replace six apps with one</span><h2>What one price replaces.</h2>
-    <p class="lead">The usual stack costs about £660+ a month per site across separate tools. Full Plate covers the lot from £149 a site.</p></div>
+    <p class="lead">The usual stack costs about £660+ a month per site across separate tools. Full Plate covers the lot from £149 a site.</p><p class="mt-s"><a class="more-link" href="/roi-calculator">Work out your own savings <span aria-hidden="true">→</span></a></p></div>
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Job</th><th scope="col">The usual stack</th><th scope="col">Full Plate</th></tr></thead>
     <tbody>
@@ -116,13 +119,13 @@
         <img src="/assets/logos/full-plate-horizontal-reverse.svg" alt="Full Plate" width="200" height="39">
         <p>Everything on one plate. The all-in-one operations app for independents and multi-site groups.</p>
       </div>
-      <div><h4>Product</h4><ul><li><a href="/product">Features</a></li><li><a href="/product#dashboard">Dashboard</a></li><li><a href="/product#your-brand">Your brand</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
+      <div><h4>Product</h4><ul><li><a href="/product">Overview</a></li><li><a href="/product/labour">Labour &amp; rota</a></li><li><a href="/product/stock">Stock &amp; COGS</a></li><li><a href="/product/compliance">Compliance &amp; food safety</a></li><li><a href="/product/people">People</a></li><li><a href="/product/managers">Managers &amp; reporting</a></li><li><a href="/product/brand">Your brand &amp; AI</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/about#security">Security</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
-      <div><h4>Get early access</h4><ul><li><a href="/waitlist">Join the waitlist</a></li><li><a href="/pricing#founding">Founding price</a></li></ul></div>
+      <div><h4>Get early access</h4><ul><li><a href="/waitlist">Join the waitlist</a></li><li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/pricing#founding">Founding price</a></li></ul></div>
     </div>
     <div class="foot-base"><span>&copy; <span data-year>2026</span> Full Plate. All rights reserved.</span><span>Built by an operator, for operators.</span></div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=00b8d1bc" defer></script>
+<script src="/assets/js/site.js?v=a945c008" defer></script>
 </body>
 </html>

@@ -12,6 +12,20 @@
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
 
+  // Product menu: click or keyboard opens it; Escape or a click elsewhere closes it
+  document.querySelectorAll('.has-menu').forEach(function (li) {
+    var b = li.querySelector('.nav-drop');
+    var set = function (open) { li.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    b.addEventListener('click', function (e) { e.stopPropagation(); set(!li.classList.contains('open')); });
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function (e) { if (!li.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && li.classList.contains('open')) { set(false); b.focus(); } });
+  });
+
+  // Product sections bar: keep the current section in view on small screens
+  var sub = document.querySelector('.subnav'), subCur = sub && sub.querySelector('[aria-current]');
+  if (sub && subCur && sub.scrollWidth > sub.clientWidth) sub.scrollLeft = subCur.offsetLeft - sub.offsetLeft - 24;
+
   // Footer year
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
@@ -119,7 +133,7 @@
   counters.forEach(function (el) { countObs.observe(el); });
 
   // Fade sections and cards in as they scroll into view (only those below the fold, so nothing flashes)
-  var sel = '.section-head, .tile, .fcard, .edge-card, .num, .plan, .compare-card, .browser, .wl-pair .phone, .faq details, .quote-card, .steps li, .form-card, .calc, .table-wrap, .group-intro, .split > div:first-child, .story > div:first-child';
+  var sel = '.section-head, .tile, .fcard, .edge-card, .num, .plan, .compare-card, .browser, .wl-pair .phone, .faq details, .quote-card, .steps li, .form-card, .calc, .table-wrap, .deep, .link-card, .glance-col, .roi-step, .group-intro, .split > div:first-child, .story > div:first-child';
   var revObs = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { revObs.unobserve(en.target); en.target.classList.add('in'); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -230,4 +244,84 @@
       box.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-pane') === name); });
     });
   });
+})();
+
+/* ROI calculator */
+(function () {
+  var form = document.getElementById('roi'); if (!form) return;
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (name, min, max) {
+    var v = parseFloat(form.elements[name].value); if (!isFinite(v)) v = 0;
+    if (min != null) v = Math.max(min, v); if (max != null) v = Math.min(max, v); return v;
+  };
+  var gbp = function (v) { return (v < 0 ? '−£' : '£') + Math.abs(Math.round(v)).toLocaleString('en-GB'); };
+  var down10 = function (v) { return Math.floor(v / 10) * 10; };
+  var up10 = function (v) { return Math.ceil(v / 10) * 10; };
+  var KEYS = ['software', 'labour', 'food', 'time'];
+
+  function calc() {
+    var sites = Math.round(num('sites', 1, 500)), weekly = num('weekly', 0), staff = Math.round(num('staff', 1, 500));
+    var sales = weekly * 52 * sites;
+
+    // software stack, per site per month
+    var stackSite = 0;
+    form.querySelectorAll('.stack-row').forEach(function (row) {
+      var on = row.querySelector('input[type=checkbox]').checked;
+      var v = Math.max(0, parseFloat(row.querySelector('input[type=number]').value) || 0);
+      var monthly = row.getAttribute('data-per') === 'person' ? v * staff : v;
+      row.classList.toggle('off', !on);
+      row.querySelector('output').textContent = on ? gbp(monthly) : '–';
+      if (on) stackSite += monthly;
+    });
+    $('stack-site').textContent = gbp(stackSite) + ' a month';
+    var software = stackSite * 12 * sites;
+
+    // labour: falls by the set %, never below target
+    var L = num('labour', 0, 100), T = num('labourTarget', 0, 100), cut = num('labourCut', 0, 50) / 100;
+    var newL = L > T ? Math.max(T, L * (1 - cut)) : L;
+    var labour = sales * (L - newL) / 100;
+
+    // food: close a share of the gap to the GP target
+    var G = num('gp', 0, 100), GT = num('gpTarget', 0, 100), share = num('gpShare', 0, 100) / 100;
+    var food = sales * Math.max(0, GT - G) / 100 * share;
+
+    // managers' time
+    var hoursYear = num('managers', 0, 20) * num('hours', 0, 40) * 52 * sites;
+    var time = hoursYear * num('rate', 0);
+
+    var parts = { software: down10(software), labour: down10(labour), food: down10(food), time: down10(time) };
+    var total = parts.software + parts.labour + parts.food + parts.time;
+    var founding = (form.querySelector('input[name=price]:checked') || {}).value !== 'standard';
+    var cost = up10((founding ? 149 * 6 + 249 * 6 : 249 * 12) * sites);
+    var net = total - cost;
+
+    KEYS.forEach(function (k) { $('r-' + k).textContent = gbp(parts[k]); });
+    $('r-total').textContent = gbp(total);
+    $('r-cost').textContent = '−' + gbp(cost);
+    $('r-cost-note').textContent = (founding ? 'first year, ' : 'a year, ') + sites + (sites === 1 ? ' site' : ' sites');
+    $('r-net').textContent = gbp(net);
+    if ($('r-mini')) $('r-mini').textContent = gbp(net);
+    $('r-net').classList.toggle('neg', net < 0);
+    $('r-month').textContent = gbp(net / 12);
+    var payback = total > 0 ? cost / (total / 12) : Infinity;
+    $('r-payback').textContent = !isFinite(payback) ? 'more than a year' : payback <= 1 ? 'under a month' : payback > 12 ? 'more than a year' : Math.ceil(payback) + ' months';
+    $('r-hours').textContent = Math.round(hoursYear).toLocaleString('en-GB');
+    $('r-group').hidden = sites < 5;
+
+    // the plate: each saving's share of the total
+    form.querySelectorAll('#plate i').forEach(function (seg) {
+      var k = seg.getAttribute('data-k'); var pct = total > 0 ? parts[k] / total * 100 : 0;
+      seg.style.width = pct + '%'; seg.title = Math.round(pct) + '%';
+    });
+  }
+  form.addEventListener('input', calc);
+  form.addEventListener('change', calc);
+  calc();
+
+  // On small screens a bar shows the saving until the results card is in view
+  var mini = document.querySelector('.roi-mini'), res = $('roi-results');
+  if (mini && res && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { mini.classList.toggle('hide', en[0].isIntersecting); }, { threshold: 0.05 }).observe(res);
+  }
 })();

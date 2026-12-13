@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROI calculator · Full Plate</title>
+<meta name="description" content="Work out what Full Plate could save you: the software you replace, labour back on target, a better gross profit and your managers’ time back.">
+<meta name="theme-color" content="#2B1650">
+<link rel="canonical" href="https://fullplate.uk/roi-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Full Plate">
+<meta property="og:title" content="ROI calculator · Full Plate">
+<meta property="og:description" content="Work out what Full Plate could save you: the software you replace, labour back on target, a better gross profit and your managers’ time back.">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=e5fc5b71">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Full Plate home"><img src="/assets/logos/full-plate-horizontal-colour.svg" alt="Full Plate" width="200" height="39"></a>
+    <nav aria-label="Main"><ul class="nav-links">
+      <li class="has-menu"><button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-product">Product<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="drop" id="menu-product"><a class="ov" href="/product"><b>Overview</b><span>Every feature at a glance</span></a><a href="/product/labour"><b>Labour &amp; rota</b><span>Rotas built to hit your labour target</span></a><a href="/product/stock"><b>Stock &amp; COGS</b><span>Stock, waste, ordering and food labels</span></a><a href="/product/compliance"><b>Compliance &amp; food safety</b><span>Checks, temperatures, audits and records</span></a><a href="/product/people"><b>People</b><span>Onboarding, training and team mood</span></a><a href="/product/managers"><b>Managers &amp; reporting</b><span>One app, one login and one dashboard</span></a><a href="/product/brand"><b>Your brand &amp; AI</b><span>White-label app and your AI assistant</span></a></div></li>
+      <li><a href="/roi-calculator" aria-current="page">ROI calculator</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About &amp; security</a></li></ul></nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/waitlist">Join the waitlist</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu"><a href="/product">Product overview</a><div class="m-sub"><a href="/product/labour">Labour &amp; rota</a><a href="/product/stock">Stock &amp; COGS</a><a href="/product/compliance">Compliance &amp; food safety</a><a href="/product/people">People</a><a href="/product/managers">Managers &amp; reporting</a><a href="/product/brand">Your brand &amp; AI</a></div><a href="/roi-calculator">ROI calculator</a><a href="/pricing">Pricing</a><a href="/about">About &amp; security</a><a class="btn btn-primary" href="/waitlist">Join the waitlist</a></div>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="wrap">
+  <span class="badge">ROI calculator</span>
+  <h1>What could Full Plate save you?</h1>
+  <p class="lead">Start with the software you already pay for, then add labour, food cost and your managers’ time. Every figure is yours to change, and every assumption is shown.</p>
+</div></section>
+
+<section class="roi-sec"><div class="wrap">
+  <form class="roi" id="roi" novalidate>
+    <div class="roi-inputs">
+
+      <fieldset class="roi-step" id="step-sites">
+        <legend><span class="n">1</span>Your business</legend>
+        <div class="roi-grid">
+          <label class="fld"><span>Number of sites</span><input type="number" name="sites" min="1" max="500" step="1" value="3" inputmode="numeric"></label>
+          <label class="fld"><span>Average sales per site, per week</span><span class="pre">£<input type="number" name="weekly" min="0" step="500" value="15000" inputmode="numeric"></span><small>Excluding VAT</small></label>
+          <label class="fld"><span>Team members per site</span><input type="number" name="staff" min="1" max="500" step="1" value="25" inputmode="numeric"><small>Used for tools priced per person</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="roi-step" id="step-software">
+        <legend><span class="n">2</span>Software you pay for today</legend>
+        <p class="muted small">Untick anything you don’t use. Starting figures are typical UK list prices from December 2026. Change them to what you actually pay, including any group discount.</p>
+        <div class="stack" id="stack">
+          <div class="stack-row" data-per="person"><label class="chk"><input type="checkbox" checked><span>Rota and time clock</span></label><span class="pre">£<input type="number" min="0" step="0.5" value="4" aria-label="Rota and time clock, £ per person per month"></span><small>per person, a month</small><output></output></div>
+          <div class="stack-row" data-per="person"><label class="chk"><input type="checkbox" checked><span>HR and onboarding</span></label><span class="pre">£<input type="number" min="0" step="0.5" value="4" aria-label="HR and onboarding, £ per person per month"></span><small>per person, a month</small><output></output></div>
+          <div class="stack-row" data-per="person"><label class="chk"><input type="checkbox" checked><span>Staff training</span></label><span class="pre">£<input type="number" min="0" step="0.5" value="3" aria-label="Staff training, £ per person per month"></span><small>per person, a month</small><output></output></div>
+          <div class="stack-row" data-per="person"><label class="chk"><input type="checkbox"><span>Team surveys</span></label><span class="pre">£<input type="number" min="0" step="0.5" value="4" aria-label="Team surveys, £ per person per month"></span><small>per person, a month</small><output></output></div>
+          <div class="stack-row" data-per="site"><label class="chk"><input type="checkbox" checked><span>Checklists and compliance</span></label><span class="pre">£<input type="number" min="0" step="1" value="75" aria-label="Checklists and compliance, £ per site per month"></span><small>per site, a month</small><output></output></div>
+          <div class="stack-row" data-per="site"><label class="chk"><input type="checkbox" checked><span>Stock and waste</span></label><span class="pre">£<input type="number" min="0" step="1" value="135" aria-label="Stock and waste, £ per site per month"></span><small>per site, a month</small><output></output></div>
+          <div class="stack-row" data-per="site"><label class="chk"><input type="checkbox" checked><span>Food labelling</span></label><span class="pre">£<input type="number" min="0" step="1" value="34" aria-label="Food labelling, £ per site per month"></span><small>per site, a month</small><output></output></div>
+          <div class="stack-total"><span>Your software today, per site</span><output id="stack-site"></output></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="roi-step" id="step-labour">
+        <legend><span class="n">3</span>Labour</legend>
+        <div class="roi-grid">
+          <label class="fld"><span>Labour cost today</span><span class="post"><input type="number" name="labour" min="0" max="100" step="0.5" value="30" inputmode="decimal">% of sales</span></label>
+          <label class="fld"><span>Your labour target</span><span class="post"><input type="number" name="labourTarget" min="0" max="100" step="0.5" value="25" inputmode="decimal">% of sales</span></label>
+          <label class="fld asm"><span>Assumption: labour cost falls by</span><span class="post"><input type="number" name="labourCut" min="0" max="50" step="1" value="10" inputmode="numeric">%</span><small>Never below your target</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="roi-step" id="step-food">
+        <legend><span class="n">4</span>Food cost</legend>
+        <div class="roi-grid">
+          <label class="fld"><span>Gross profit today</span><span class="post"><input type="number" name="gp" min="0" max="100" step="0.5" value="68" inputmode="decimal">%</span><small>Sales less food and packaging</small></label>
+          <label class="fld"><span>Your gross profit target</span><span class="post"><input type="number" name="gpTarget" min="0" max="100" step="0.5" value="70" inputmode="decimal">%</span></label>
+          <label class="fld asm"><span>Assumption: share of the gap closed</span><span class="post"><input type="number" name="gpShare" min="0" max="100" step="5" value="50" inputmode="numeric">%</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="roi-step" id="step-time">
+        <legend><span class="n">5</span>Managers’ time</legend>
+        <div class="roi-grid">
+          <label class="fld"><span>Managers per site</span><input type="number" name="managers" min="0" max="20" step="1" value="2" inputmode="numeric"></label>
+          <label class="fld asm"><span>Assumption: admin hours saved</span><span class="post"><input type="number" name="hours" min="0" max="40" step="0.5" value="3" inputmode="decimal">a week each</span></label>
+          <label class="fld"><span>Manager cost per hour</span><span class="pre">£<input type="number" name="rate" min="0" step="0.5" value="16" inputmode="decimal"></span><small>Including NI</small></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <aside class="roi-results" id="roi-results" aria-live="polite">
+      <div class="res-card">
+        <div class="res-top">
+          <span class="eyebrow">Your estimated saving</span>
+          <div class="res-big"><output id="r-net">£0</output><span>a year, after Full Plate</span></div>
+          <p class="res-sub"><output id="r-month">£0</output> a month · pays for itself in <output id="r-payback">–</output></p>
+        </div>
+
+        <div class="plate" role="img" aria-label="How the saving splits across software, labour, food cost and managers’ time" id="plate"><i data-k="software"></i><i data-k="labour"></i><i data-k="food"></i><i data-k="time"></i></div>
+        <ul class="res-lines">
+          <li data-k="software"><span><b class="sw"></b>Software you replace</span><output id="r-software">£0</output></li>
+          <li data-k="labour"><span><b class="sw"></b>Labour back on target</span><output id="r-labour">£0</output></li>
+          <li data-k="food"><span><b class="sw"></b>Better gross profit</span><output id="r-food">£0</output></li>
+          <li data-k="time"><span><b class="sw"></b>Managers’ time back</span><output id="r-time">£0</output></li>
+          <li class="tot"><span>Total saving</span><output id="r-total">£0</output></li>
+          <li class="cost"><span>Full Plate <small id="r-cost-note"></small></span><output id="r-cost">£0</output></li>
+        </ul>
+
+        <div class="price-toggle" role="radiogroup" aria-label="Full Plate price">
+          <label><input type="radio" name="price" value="founding" checked><span><b>Founding price</b>£149 a site for 6 months, then £249</span></label>
+          <label><input type="radio" name="price" value="standard"><span><b>Standard price</b>£249 a site, a month</span></label>
+        </div>
+        <p class="res-group" id="r-group" hidden>Groups of 5 or more sites get custom pricing, so your cost is likely to be lower than shown.</p>
+        <a class="btn btn-butter res-cta" href="/waitlist">Join the waitlist</a>
+        <p class="res-hours"><output id="r-hours">0</output> manager hours back a year, across your sites.</p>
+      </div>
+    </aside>
+  </form>
+  <a class="roi-mini" href="#roi-results" aria-hidden="true" tabindex="-1"><span>Estimated saving</span><b id="r-mini">£0</b><i>a year · see breakdown ↓</i></a>
+</div></section>
+
+<section class="bg-white"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">How we work it out</span><h2>No hidden maths.</h2><p class="lead">Full Plate is new, so these are estimates from your own figures and the assumptions you can see and change above, not averages from our customers.</p></div>
+  <div class="feature-cards">
+    <div class="fcard"><h3>Software you replace</h3><p>What you pay today for each tool, per person or per site, multiplied across your sites for a year. Full Plate replaces all of them.</p></div>
+    <div class="fcard"><h3>Labour back on target</h3><p>Your labour cost falls by the percentage you set, but never below your own target. With no gap to your target, there’s no labour saving.</p></div>
+    <div class="fcard"><h3>Better gross profit</h3><p>We close the share you set of the gap between your gross profit today and your target, across a year of sales.</p></div>
+    <div class="fcard"><h3>Managers’ time back</h3><p>Admin hours saved each week, per manager, at their hourly cost. It’s time back for service rather than cash in the bank, so judge it for yourself.</p></div>
+    <div class="fcard"><h3>What Full Plate costs</h3><p>Founding price: £149 a site for your first 6 months, then £249, so your first year is £2,388 a site. Standard: £249 a site, a month. Prices exclude VAT.</p></div>
+    <div class="fcard"><h3>Rounded cautiously</h3><p>Savings are rounded down and costs rounded up to the nearest £10. These are estimates, not a promise of results.</p></div>
+  </div>
+  <p class="sources">Starting software prices are typical UK list prices published by rota, HR, training, survey, checklist, stock and labelling providers, December 2026. Your own prices may be higher or lower.</p>
+</div></section>
+
+<section class="cta-band"><div class="wrap"><div class="cta-box">
+  <svg class="shapes" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="#2B1650"><path d="M2 25a23 23 0 1 0 46 0a23 23 0 1 0 -46 0Z"/><path d="M76 2H76A22 22 0 0 1 98 24V24A22 22 0 0 1 76 46H58A4 4 0 0 1 54 42V24A22 22 0 0 1 76 2Z"/><path d="M6 54H24A22 22 0 0 1 46 76V76A22 22 0 0 1 24 98H24A22 22 0 0 1 2 76V58A4 4 0 0 1 6 54Z"/><path d="M52 75a23 23 0 1 0 46 0a23 23 0 1 0 -46 0Z"/></g></svg>
+  <h2>Get in before we open.</h2>
+  <p>Full Plate opens to a small group of founding customers first. Join the waitlist to lock in the founding price: £149 a site for your first 6 months, with free setup.</p>
+  <div class="btn-row"><a class="btn btn-butter" href="/waitlist">Join the waitlist</a><a class="btn btn-ghost-dark" href="/product">See every feature</a></div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/logos/full-plate-horizontal-reverse.svg" alt="Full Plate" width="200" height="39">
+        <p>Everything on one plate. The all-in-one operations app for independents and multi-site groups.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/product">Overview</a></li><li><a href="/product/labour">Labour &amp; rota</a></li><li><a href="/product/stock">Stock &amp; COGS</a></li><li><a href="/product/compliance">Compliance &amp; food safety</a></li><li><a href="/product/people">People</a></li><li><a href="/product/managers">Managers &amp; reporting</a></li><li><a href="/product/brand">Your brand &amp; AI</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/about#security">Security</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <div><h4>Get early access</h4><ul><li><a href="/waitlist">Join the waitlist</a></li><li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/pricing#founding">Founding price</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>&copy; <span data-year>2026</span> Full Plate. All rights reserved.</span><span>Built by an operator, for operators.</span></div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=a945c008" defer></script>
+</body>
+</html>

@@ -20,14 +20,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=34ddeb41">
+<link rel="stylesheet" href="/assets/css/site.css?v=e5fc5b71">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="top">
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="Full Plate home"><img src="/assets/logos/full-plate-horizontal-colour.svg" alt="Full Plate" width="200" height="39"></a>
-    <nav aria-label="Main"><ul class="nav-links"><li><a href="/product" aria-current="page">Product</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About & security</a></li></ul></nav>
+    <nav aria-label="Main"><ul class="nav-links">
+      <li class="has-menu"><button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-product" data-current="page">Product<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="drop" id="menu-product"><a class="ov" href="/product"><b>Overview</b><span>Every feature at a glance</span></a><a href="/product/labour"><b>Labour &amp; rota</b><span>Rotas built to hit your labour target</span></a><a href="/product/stock"><b>Stock &amp; COGS</b><span>Stock, waste, ordering and food labels</span></a><a href="/product/compliance"><b>Compliance &amp; food safety</b><span>Checks, temperatures, audits and records</span></a><a href="/product/people"><b>People</b><span>Onboarding, training and team mood</span></a><a href="/product/managers"><b>Managers &amp; reporting</b><span>One app, one login and one dashboard</span></a><a href="/product/brand"><b>Your brand &amp; AI</b><span>White-label app and your AI assistant</span></a></div></li>
+      <li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About &amp; security</a></li></ul></nav>
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="/waitlist">Join the waitlist</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -35,11 +38,12 @@
       </button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobile-menu"><a href="/product">Product</a><a href="/pricing">Pricing</a><a href="/about">About & security</a><a class="btn btn-primary" href="/waitlist">Join the waitlist</a></div>
+  <div class="mobile-menu" id="mobile-menu"><a href="/product">Product overview</a><div class="m-sub"><a href="/product/labour">Labour &amp; rota</a><a href="/product/stock">Stock &amp; COGS</a><a href="/product/compliance">Compliance &amp; food safety</a><a href="/product/people">People</a><a href="/product/managers">Managers &amp; reporting</a><a href="/product/brand">Your brand &amp; AI</a></div><a href="/roi-calculator">ROI calculator</a><a href="/pricing">Pricing</a><a href="/about">About &amp; security</a><a class="btn btn-primary" href="/waitlist">Join the waitlist</a></div>
 </header>
 <main id="main">
 
-<section class="page-head"><div class="wrap">
+<section class="page-head sec-head"><div class="wrap">
+  <!-- subnav --><nav class="subnav" aria-label="Product sections"><a href="/product" aria-current="page">Overview</a><a href="/product/labour">Labour &amp; rota</a><a href="/product/stock">Stock &amp; COGS</a><a href="/product/compliance">Compliance &amp; food safety</a><a href="/product/people">People</a><a href="/product/managers">Managers &amp; reporting</a><a href="/product/brand">Your brand &amp; AI</a></nav><!-- /subnav -->
   <span class="badge">Replace six apps with one</span>
   <h1>Every part of your operation, on one plate.</h1>
   <p class="lead">Labour on target, COGS under control, compliance sorted and a happier team, in one app your managers actually like using: fast on a phone mid-shift and clear on a laptop at 7am.</p>
@@ -105,35 +109,35 @@
 
 <section class="bg-white"><div class="wrap">
   <div class="group" id="profit">
-    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-6"/></svg></div><span class="eyebrow">Labour on target</span><h2>Labour is your biggest cost, and it keeps rising.</h2><p class="muted">Full Plate keeps your labour bill on target, every week, at every site.</p></div>
+    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-6"/></svg></div><span class="eyebrow">Labour on target</span><h2>Labour is your biggest cost, and it keeps rising.</h2><p class="muted">Full Plate keeps your labour bill on target, every week, at every site.</p><!-- more:labour --><a class="more-link" href="/product/labour">Learn more about labour &amp; rota <span aria-hidden="true">→</span></a></div>
     <div class="feature-cards">
       <div class="fcard"><h3>Rotas that hit your labour target</h3><p>Every rota starts from a forecast built on your own sales history, and shows labour % against your target as you build it.</p></div><div class="fcard"><h3>No surprises on the wage bill</h3><p>Wage cost includes employer NI and salaried staff, so you know the labour bill before payday, not after.</p></div><div class="fcard"><h3>Hours that match the rota</h3><p>The team clocks in on the site tablet, timesheets compare rota and clocked hours, and approved hours export ready for payroll.</p></div>
       <div class="also"><b>Also included:</b> Uber Eats, Deliveroo and Just Eat sales · Copy last week and rota templates · Shifts published to crew phones</div>
     </div>
   </div>
   <div class="group" id="cogs">
-    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M8.5 9l2-5M15.5 9l-2-5"/><path d="M9.5 13.5v3M14.5 13.5v3"/></svg></div><span class="eyebrow">COGS and waste</span><h2>Food costs are up, and waste eats your margin.</h2><p class="muted">Full Plate helps you hit your COGS targets and bin less.</p></div>
+    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M8.5 9l2-5M15.5 9l-2-5"/><path d="M9.5 13.5v3M14.5 13.5v3"/></svg></div><span class="eyebrow">COGS and waste</span><h2>Food costs are up, and waste eats your margin.</h2><p class="muted">Full Plate helps you hit your COGS targets and bin less.</p><!-- more:stock --><a class="more-link" href="/product/stock">Learn more about stock &amp; cogs <span aria-hidden="true">→</span></a></div>
     <div class="feature-cards">
       <div class="fcard"><h3>Know where the money goes</h3><p>Count stock and log waste with a reason on the tablet, so you can see what’s eating your margin at each site.</p></div><div class="fcard"><h3>Buy what you need, nothing more</h3><p>Keep track of what you hold and order from suppliers in a few taps.</p></div><div class="fcard"><h3>Less food in the bin</h3><p>Labels with shelf lives and use-by dates, so prep gets used in time and nothing is guessed.</p></div>
       <div class="also"><b>Also included:</b> Live till sales against last week · Top-selling items and busiest hours · Google ratings and reviews</div>
     </div>
   </div>
   <div class="group" id="compliance">
-    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><span class="eyebrow">Compliance and food safety</span><h2>One slip can cost you £45,000, or your hygiene rating.</h2><p class="muted">Full Plate keeps every site compliant, legal and food safe, with the records to prove it.</p></div>
+    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><span class="eyebrow">Compliance and food safety</span><h2>One slip can cost you £45,000, or your hygiene rating.</h2><p class="muted">Full Plate keeps every site compliant, legal and food safe, with the records to prove it.</p><!-- more:compliance --><a class="more-link" href="/product/compliance">Learn more about compliance &amp; food safety <span aria-hidden="true">→</span></a></div>
     <div class="feature-cards">
       <div class="fcard"><h3>Know every site opened safely</h3><p>Every check is timed and named, and a temperature out of range is flagged the moment it’s logged.</p></div><div class="fcard"><h3>Inspection-ready, every day</h3><p>Food safety logs, audits that turn problems into actions, and a full history you can export in a click.</p></div><div class="fcard"><h3>No right-to-work slip-ups</h3><p>New starters upload their right-to-work documents before day one, and managers check and approve them.</p></div>
       <div class="also"><b>Also included:</b> Labels with the 14 UK allergens · Certificates flagged before they expire · Managers’ own store checklists</div>
     </div>
   </div>
   <div class="group" id="people">
-    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></div><span class="eyebrow">Team morale and retention</span><h2>Half your team leaves each year, often without warning.</h2><p class="muted">Full Plate shows how every site feels, so you can act before people leave.</p></div>
+    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></div><span class="eyebrow">Team morale and retention</span><h2>Half your team leaves each year, often without warning.</h2><p class="muted">Full Plate shows how every site feels, so you can act before people leave.</p><!-- more:people --><a class="more-link" href="/product/people">Learn more about people <span aria-hidden="true">→</span></a></div>
     <div class="feature-cards">
       <div class="fcard"><h3>Spot unhappy staff before they quit</h3><p>Each week the team taps a face to say how work’s been. Answers are anonymous, and scores show by site with a 13-week trend.</p></div><div class="fcard"><h3>Ask the right questions</h3><p>Run a quick survey for one store or one role to find out what’s really going on.</p></div><div class="fcard"><h3>New starters set up to stay</h3><p>Ready-made courses with tests and certificates, and contracts signed on screen, so people feel looked after from day one.</p></div>
       <div class="also"><b>Also included:</b> Training reminders and refreshers · Contracts kept in “My documents” · A phone app for your crew</div>
     </div>
   </div>
   <div class="group" id="managers">
-    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><span class="eyebrow">Made for managers</span><h2>Your managers are buried in admin and juggling six apps.</h2><p class="muted">Full Plate gives them one app that works for them, so they can focus on service.</p></div>
+    <div class="group-intro"><div class="tile-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><span class="eyebrow">Made for managers</span><h2>Your managers are buried in admin and juggling six apps.</h2><p class="muted">Full Plate gives them one app that works for them, so they can focus on service.</p><!-- more:managers --><a class="more-link" href="/product/managers">Learn more about managers &amp; reporting <span aria-hidden="true">→</span></a></div>
     <div class="feature-cards">
       <div class="fcard"><h3>One app to learn, not six</h3><p>Checks, rotas, onboarding, training and documents in one place, with one login.</p></div><div class="fcard"><h3>Your brand’s AI assistant<span class="soon">Coming soon</span></h3><p>Crew and managers ask any question about recipes, the rota or their contract, and your AI assistant answers from your own information.</p></div><div class="fcard"><h3>Works wherever they are</h3><p>On the site tablet with staff PINs, on their phone or on a laptop at 7am.</p></div>
       <div class="also"><b>Also included:</b> SOPs and documents in one place · Your logo and colours · Announcements <span class="soon">Coming soon</span></div>
@@ -177,13 +181,17 @@
 </div>
   <div><span class="eyebrow">Your brand, ours quietly</span><h2>Your name leads. Ours sits in the footer.</h2>
     <p class="lead mt-s">Full Plate is white-labelled for every client. Your team sees your logo and your colours. Our credit is a small “Powered by Full Plate” in the footer and on the sign-in screen.</p>
-    <ul class="ticks"><li>Set up with your logo and brand colours</li><li>Your own checklists, audits and training</li><li>Changes to suit your operation ship in days</li></ul></div>
+    <ul class="ticks"><li>Set up with your logo and brand colours</li><li>Your own checklists, audits and training</li><li>Changes to suit your operation ship in days</li></ul><!-- more:brand --><a class="more-link" href="/product/brand">Learn more about your brand and AI <span aria-hidden="true">→</span></a></div>
+</div></section>
+<section class="bg-white" id="all-features"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">Every feature at a glance</span><h2>Everything on one plate.</h2><p class="lead">The whole of Full Plate on one screen. Tap any feature to read more about it.</p></div>
+  <!-- glance --><div class="glance"><div class="glance-col"><h3><a href="/product/labour">Labour &amp; rota</a></h3><ul><li><a href="/product/labour#forecast">Sales forecast</a></li><li><a href="/product/labour#builder">Rota builder</a></li><li><a href="/product/labour#labour">Live labour % and wage cost</a></li><li><a href="/product/labour#publish">Publish to the team</a></li><li><a href="/product/labour#clock">Clock in and timesheets</a></li><li><a href="/product/labour#payroll">Hours for payroll</a></li><li><a href="/product/labour#all-sites">Every site on one screen</a></li></ul></div><div class="glance-col"><h3><a href="/product/stock">Stock &amp; COGS</a></h3><ul><li><a href="/product/stock#counts">Stock counts</a></li><li><a href="/product/stock#waste">Waste log</a></li><li><a href="/product/stock#ordering">Supplier ordering</a></li><li><a href="/product/stock#labels">Food labels</a></li><li><a href="/product/stock#use-by">Use by today</a></li><li><a href="/product/stock#sales">What’s selling</a></li></ul></div><div class="glance-col"><h3><a href="/product/compliance">Compliance &amp; food safety</a></h3><ul><li><a href="/product/compliance#checklists">Checklists</a></li><li><a href="/product/compliance#temperatures">Temperature logs</a></li><li><a href="/product/compliance#audits">Audits and actions</a></li><li><a href="/product/compliance#store-checklists">Store checklists</a></li><li><a href="/product/compliance#records">Records and reports</a></li><li><a href="/product/compliance#allergens">Allergens</a></li><li><a href="/product/compliance#right-to-work">Right to work</a></li><li><a href="/product/compliance#sops">SOPs and documents</a></li></ul></div><div class="glance-col"><h3><a href="/product/people">People</a></h3><ul><li><a href="/product/people#check-in">Weekly team check-in</a></li><li><a href="/product/people#surveys">Team surveys</a></li><li><a href="/product/people#onboarding">Onboarding on their phone</a></li><li><a href="/product/people#contracts">Contracts signed on screen</a></li><li><a href="/product/people#training">Training academy</a></li><li><a href="/product/people#team-training">Team training view</a></li><li><a href="/product/people#documents">My documents and changes</a></li><li><a href="/product/people#import">Bring your team across</a></li></ul></div><div class="glance-col"><h3><a href="/product/managers">Managers &amp; reporting</a></h3><ul><li><a href="/product/managers#dashboard">Live dashboard</a></li><li><a href="/product/managers#channels">Sales by channel</a></li><li><a href="/product/managers#ratings">Ratings and reviews</a></li><li><a href="/product/managers#delivery">Delivery performance</a></li><li><a href="/product/managers#devices">Tablet, phone and laptop</a></li><li><a href="/product/managers#access">The right access for every role</a></li><li><a href="/product/managers#assistant">Your brand’s AI assistant<span class="soon">Coming soon</span></a></li></ul></div><div class="glance-col"><h3><a href="/product/brand">Your brand &amp; AI</a></h3><ul><li><a href="/product/brand#white-label">White-label app</a></li><li><a href="/product/brand#content">Your own content</a></li><li><a href="/product/brand#ai-assistant">Your brand’s AI assistant<span class="soon">Coming soon</span></a></li><li><a href="/product/brand#announcements">Announcements<span class="soon">Coming soon</span></a></li><li><a href="/product/brand#ideas">Your ideas, built</a></li><li><a href="/product/brand#setup">Set up for you</a></li></ul></div></div><p class="legend">Everything is live today except features marked “Coming soon”.</p><!-- /glance -->
 </div></section>
 <section class="cta-band"><div class="wrap"><div class="cta-box">
   <svg class="shapes" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="#2B1650"><path d="M2 25a23 23 0 1 0 46 0a23 23 0 1 0 -46 0Z"/><path d="M76 2H76A22 22 0 0 1 98 24V24A22 22 0 0 1 76 46H58A4 4 0 0 1 54 42V24A22 22 0 0 1 76 2Z"/><path d="M6 54H24A22 22 0 0 1 46 76V76A22 22 0 0 1 24 98H24A22 22 0 0 1 2 76V58A4 4 0 0 1 6 54Z"/><path d="M52 75a23 23 0 1 0 46 0a23 23 0 1 0 -46 0Z"/></g></svg>
   <h2>Get in before we open.</h2>
   <p>Full Plate opens to a small group of founding customers first. Join the waitlist to lock in the founding price: £149 a site for your first 6 months, with free setup.</p>
-  <div class="btn-row"><a class="btn btn-butter" href="/waitlist">Join the waitlist</a><a class="btn btn-ghost-dark" href="/pricing">See pricing</a></div>
+  <div class="btn-row"><a class="btn btn-butter" href="/waitlist">Join the waitlist</a><a class="btn btn-ghost-dark" href="/roi-calculator">Work out your savings</a></div>
 </div></div></section>
 
 </main>
@@ -194,13 +202,13 @@
         <img src="/assets/logos/full-plate-horizontal-reverse.svg" alt="Full Plate" width="200" height="39">
         <p>Everything on one plate. The all-in-one operations app for independents and multi-site groups.</p>
       </div>
-      <div><h4>Product</h4><ul><li><a href="/product">Features</a></li><li><a href="/product#dashboard">Dashboard</a></li><li><a href="/product#your-brand">Your brand</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
+      <div><h4>Product</h4><ul><li><a href="/product">Overview</a></li><li><a href="/product/labour">Labour &amp; rota</a></li><li><a href="/product/stock">Stock &amp; COGS</a></li><li><a href="/product/compliance">Compliance &amp; food safety</a></li><li><a href="/product/people">People</a></li><li><a href="/product/managers">Managers &amp; reporting</a></li><li><a href="/product/brand">Your brand &amp; AI</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/about#security">Security</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
-      <div><h4>Get early access</h4><ul><li><a href="/waitlist">Join the waitlist</a></li><li><a href="/pricing#founding">Founding price</a></li></ul></div>
+      <div><h4>Get early access</h4><ul><li><a href="/waitlist">Join the waitlist</a></li><li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/pricing#founding">Founding price</a></li></ul></div>
     </div>
     <div class="foot-base"><span>&copy; <span data-year>2026</span> Full Plate. All rights reserved.</span><span>Built by an operator, for operators.</span></div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=00b8d1bc" defer></script>
+<script src="/assets/js/site.js?v=a945c008" defer></script>
 </body>
 </html>
