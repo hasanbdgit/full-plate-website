@@ -24,7 +24,7 @@ SECTIONS = [
       ("builder", "Rota builder", "Build the week person by person, on a laptop or the site tablet.",
         ["Copy last week, or start from a saved template", "Open shifts for gaps, and overlapping shifts flagged", "Scheduled hours shown against each person’s contracted hours"]),
       ("labour", "Live labour % and wage cost", "As you build, the rota shows planned wages and labour % for each day and the week, against your target.",
-        ["Green on target, red over, with how much over in £", "Employer NI, under-21 rates and Employment Allowance included", "Freelance or invoice shifts at their own rate"]),
+        ["Green on target, red over, with how much over in £", "Employer NI, under-21 rates and Employment Allowance included, plus holiday pay and pensions if you want them", "Freelance or invoice shifts at their own rate"]),
       ("publish", "Publish to the team", "Draft the week, then publish it. Staff see their shifts on the tablet and on their own phone.",
         ["Staff only see a week once it’s published", "Changes stay in draft until you publish again", "Crew see their next shift and the team rota on their phone"]),
       ("clock", "Clock in and timesheets", "The team clocks in and out on the site tablet with their PIN. Times come from the system clock, so they can’t be back-dated.",
@@ -36,8 +36,7 @@ SECTIONS = [
     ],
     "links": [("stock", "The same sales feed your labour % and your food cost picture."), ("people", "Pay and hours from onboarding flow straight into wage cost."), ("managers", "Labour % sits on the dashboard next to sales and ratings.")],
     "faq": [
-      ("Is the sales forecast AI?", "Not yet. Today it’s a simple, transparent average of the same weekday over the last four weeks, delivery sales included, and you can adjust any day. Smarter forecasting is on our roadmap."),
-      ("Does the wage cost include holiday pay and pensions?", "It includes employer NI, the under-21 rate, Employment Allowance and salaried staff. Holiday pay and pension contributions aren’t included yet."),
+      ("Does the wage cost include holiday pay and pensions?", "It can. Wage cost always includes employer NI, the under-21 rate, Employment Allowance and salaried staff, and you can switch on holiday pay and pension contributions too."),
       ("Do you run payroll?", "No. Full Plate prepares the hours file for your accountant or payroll provider, ready to process."),
       ("Which tills do you work with?", "We bring in your sales history during setup. If your till can export sales, we can use it."),
     ],
