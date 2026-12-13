@@ -217,10 +217,18 @@ section{padding:88px 0}
 @media (max-width:560px){.wl-pair .phone{width:170px}.wl-pair .screen{min-height:330px;font-size:10px}.wl-pair .task b{font-size:10px}}
 .client-logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.02em;margin-bottom:14px}
 .client-logo i{width:24px;height:24px;border-radius:7px;display:block}
-.wl-client .screen{background:#F6F7F2}
-.wl-client .app-title{color:#1F3B2D}
-.wl-client .bar span{background:#2F6B4F}
-.wl-client .app-btn{background:#2F6B4F}
+.wl-client .screen{background:#FBF6EE;padding-top:0}
+.wl-client .client-bar{display:flex;align-items:center;gap:8px;background:#6E1C1C;margin:0 -12px 12px;padding:22px 12px 12px;border-radius:31px 31px 14px 14px}
+.wl-client .client-mark{width:30px;height:30px;flex:none}
+.wl-client .client-word{display:flex;flex-direction:column;line-height:1;color:#F3E3C3}
+.wl-client .client-word b{font-family:Georgia,"Times New Roman",serif;font-size:15px;letter-spacing:.06em}
+.wl-client .client-word small{font-size:7.5px;letter-spacing:.22em;margin-top:3px;color:#E9A23B;font-weight:600}
+.wl-client .client-bar .avatar{margin-left:auto;background:#E9A23B;color:#3A0F0F}
+.wl-client .client-hello{font-family:Georgia,"Times New Roman",serif;font-size:15px;color:#3A0F0F;margin-bottom:2px}
+.wl-client .app-title{color:#3A0F0F}
+.wl-client .bar span{background:#6E1C1C}
+.wl-client .tick.ok{background:#6E1C1C}
+.wl-client .app-btn{background:#6E1C1C;color:#FBF6EE}
 .powered{margin-top:auto;padding-top:12px;display:flex;justify-content:center}
 .powered img{height:12px;width:auto}
 
@@ -703,3 +711,4 @@ td.y{color:var(--damson);font-weight:600}
 @media (min-width:901px) and (max-width:1100px){.feature-cards{grid-template-columns:repeat(2,1fr)}.feature-cards .fcard:nth-child(3){grid-column:1/-1}}
 .story.single{grid-template-columns:1fr;max-width:820px}
 .founding-note{margin-top:24px;font-size:15px;color:var(--slate)}.founding-note strong{color:var(--damson)}
+@media (max-width:560px){.wl-client .client-bar{gap:6px;padding:18px 10px 10px}.wl-client .client-bar .avatar{display:none}.wl-client .client-mark{width:24px;height:24px}.wl-client .client-word b{font-size:12px}.wl-client .client-word small{font-size:6px}.wl-client .client-hello{font-size:12px}}
