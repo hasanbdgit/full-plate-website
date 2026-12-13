@@ -676,3 +676,17 @@ td.y{color:var(--damson);font-weight:600}
 .product-browser .ab-kpi .v{font-size:24px}
 @media (max-width:760px){.product-browser .ab{height:560px}.product-browser .ab-menu{overflow-x:auto}.product-browser .ab-split{grid-template-columns:1fr}.product-browser .ab-label{display:none}.product-browser .ab-kpis{flex-wrap:wrap}.product-browser .ab-kpi{flex:1 1 40%}.product-browser .t6 .ab-tr span:nth-child(n+5),.product-browser .rota .ab-tr span:nth-child(n+6),.product-browser .t5p .ab-tr span:nth-child(5),.product-browser .t5 .ab-tr span:nth-child(5){display:none}.product-browser .t6 .ab-tr{grid-template-columns:1.3fr repeat(3,1fr)}.product-browser .rota .ab-tr{grid-template-columns:1.2fr repeat(4,1fr)}.product-browser .t5p .ab-tr,.product-browser .t5 .ab-tr{grid-template-columns:1.4fr repeat(3,1fr)}}
 @media (max-width:760px){.product-browser .ab-head .btn{display:none}.product-browser .ab-head{flex-wrap:wrap}}
+
+/* Pain-led tiles */
+.pain-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.pain-top .tile-icon{margin-bottom:0}
+.stat-badge{display:inline-block;background:var(--oat);color:var(--ink);font-weight:700;font-size:13px;line-height:18px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.tile.plum .stat-badge{background:rgba(255,255,255,.12);color:#fff}
+.tile.lilac .stat-badge{background:var(--white)}
+.pain-tile h3{font-size:clamp(22px,2.1vw,26px);line-height:1.2;margin-bottom:10px}
+.pain-tile .fix{font-weight:700;color:var(--damson);margin-bottom:10px;max-width:none}
+.tile.plum .fix{color:var(--butter)}
+.sources{font-size:13px;line-height:19px;color:var(--slate);margin-top:10px;max-width:90ch}
+.group-intro .eyebrow{display:block;margin:14px 0 0}
+.group-intro h2{margin-top:6px}
+.numbers.proof{padding:24px 0 8px}
