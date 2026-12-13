@@ -1,6 +1,6 @@
 import { EmailMessage } from 'cloudflare:email';
 // POST /api/demo handler (called from src/worker.js)
-// Emails a waitlist sign-up to Hasan.
+// Emails a waitlist sign-up to Hasan, then a confirmation to the person (needs Workers Paid).
 // Preferred: Cloudflare Email Routing via the SEND_EMAIL binding in wrangler.toml (no API key).
 // Fallback: Resend (https://resend.com) if RESEND_API_KEY is set and no SEND_EMAIL binding exists.
 //
@@ -8,6 +8,18 @@ import { EmailMessage } from 'cloudflare:email';
 //   RESEND_API_KEY   (secret)  API key from Resend
 //   DEMO_TO_EMAIL               where enquiries go, e.g. hasan@yourdomain
 //   DEMO_FROM_EMAIL             a sender on a domain verified in Resend, e.g. "Full Plate <demo@fullplate.co.uk>"
+
+function rawEmail({ from, to, replyTo, subject, body, domain }) {
+  const b64 = (str) => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
+  return [
+    `From: ${from}`, `To: ${to}`, `Reply-To: ${replyTo}`,
+    `Subject: =?UTF-8?B?${b64(subject)}?=`,
+    `Message-ID: <${crypto.randomUUID()}@${domain}>`,
+    `Date: ${new Date().toUTCString()}`,
+    'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64', '',
+    b64(body.replace(/\r?\n/g, '\r\n')).replace(/.{76}/g, '$&\r\n'),
+  ].join('\r\n');
+}
 
 const MAX = { name: 120, company: 160, email: 200, message: 2000 };
 
@@ -42,29 +54,40 @@ export async function onRequestPost({ request, env }) {
     .map(([k, v]) => `${k}: ${v}`).join('\n');
   const subjectText = `Waitlist: ${data.company} (${data.sites} site${data.sites === 1 ? '' : 's'})`.replace(/[\r\n]/g, ' ');
 
-  // Cloudflare Email Routing (send_email binding)
+  // Cloudflare Email Sending (send_email bindings in wrangler.toml)
   if (env.SEND_EMAIL && env.WAITLIST_TO && env.WAITLIST_FROM) {
-    const b64 = (str) => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
-    const raw = [
-      `From: Full Plate waitlist <${env.WAITLIST_FROM}>`,
-      `To: ${env.WAITLIST_TO}`,
-      `Reply-To: ${data.email}`,
-      `Subject: =?UTF-8?B?${b64(subjectText)}?=`,
-      `Message-ID: <${crypto.randomUUID()}@${env.WAITLIST_FROM.split('@')[1]}>`,
-      `Date: ${new Date().toUTCString()}`,
-      'MIME-Version: 1.0',
-      'Content-Type: text/plain; charset=utf-8',
-      'Content-Transfer-Encoding: base64',
-      '',
-      b64(`New waitlist sign-up\n\n${rowsText}\n`).replace(/.{76}/g, '$&\r\n'),
-    ].join('\r\n');
+    const domain = env.WAITLIST_FROM.split('@')[1];
     try {
-      await env.SEND_EMAIL.send(new EmailMessage(env.WAITLIST_FROM, env.WAITLIST_TO, raw));
-      return reply(true, 200);
+      await env.SEND_EMAIL.send(new EmailMessage(env.WAITLIST_FROM, env.WAITLIST_TO, rawEmail({
+        from: `Full Plate waitlist <${env.WAITLIST_FROM}>`, to: env.WAITLIST_TO, replyTo: data.email,
+        subject: subjectText, body: `New waitlist sign-up\n\n${rowsText}\n`, domain,
+      })));
     } catch (err) {
-      console.error('Email Routing send failed', err && err.message);
+      console.error('Waitlist notification send failed', err && err.message);
       return reply(false, 502, 'Something went wrong sending your details. Please try again.');
     }
+
+    // Confirmation to the person who signed up. A failure here is logged, not shown to them.
+    if (env.SEND_CONFIRM) {
+      const first = data.name.split(/\s+/)[0].replace(/[\r\n]/g, '');
+      const body = [
+        `Hi ${first},`, '',
+        'Thanks for joining the Full Plate waitlist.', '',
+        'As a waitlist member, you can get our founding price: £149 a site per month for your first 6 months, then the standard £249, with free setup. Founding places are limited.', '',
+        'Before launch, we\'ll be in touch to arrange a short call, learn about your sites and get you set up.', '',
+        'Any questions in the meantime? Just reply to this email.', '',
+        'Hasan', 'Founder, Full Plate', 'fullplate.uk', '',
+      ].join('\n');
+      try {
+        await env.SEND_CONFIRM.send(new EmailMessage(env.WAITLIST_FROM, data.email, rawEmail({
+          from: `Hasan at Full Plate <${env.WAITLIST_FROM}>`, to: data.email, replyTo: env.WAITLIST_TO,
+          subject: "You're on the Full Plate waitlist", body, domain,
+        })));
+      } catch (err) {
+        console.error('Waitlist confirmation send failed', err && err.message);
+      }
+    }
+    return reply(true, 200);
   }
 
   if (!env.RESEND_API_KEY || !env.DEMO_TO_EMAIL || !env.DEMO_FROM_EMAIL) {

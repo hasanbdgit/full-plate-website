@@ -19,6 +19,10 @@ run_worker_first = ["/api/*"]
 name = "SEND_EMAIL"
 destination_address = "hasan@fullplate.uk"
 
+# Confirmation emails to people who sign up (any address; needs Workers Paid).
+[[send_email]]
+name = "SEND_CONFIRM"
+
 [vars]
 WAITLIST_TO = "hasan@fullplate.uk"
 WAITLIST_FROM = "waitlist@fullplate.uk"
