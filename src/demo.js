@@ -1,5 +1,8 @@
+import { EmailMessage } from 'cloudflare:email';
 // POST /api/demo handler (called from src/worker.js)
-// Emails a waitlist sign-up to Hasan using Resend (https://resend.com).
+// Emails a waitlist sign-up to Hasan.
+// Preferred: Cloudflare Email Routing via the SEND_EMAIL binding in wrangler.toml (no API key).
+// Fallback: Resend (https://resend.com) if RESEND_API_KEY is set and no SEND_EMAIL binding exists.
 //
 // Set these in Cloudflare: Workers & Pages > full-plate-website > Settings > Variables and secrets
 //   RESEND_API_KEY   (secret)  API key from Resend
@@ -33,6 +36,35 @@ export async function onRequestPost({ request, env }) {
   const emailOk = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email);
   if (!data.name || !data.company || !emailOk || !Number.isFinite(data.sites) || data.sites < 1 || data.sites > 10000) {
     return reply(false, 422, 'Please fill in your name, company, number of sites and a valid email.');
+  }
+
+  const rowsText = [['Name', data.name], ['Company', data.company], ['Number of sites', data.sites], ['Email', data.email], ['Message', data.message || '(none)']]
+    .map(([k, v]) => `${k}: ${v}`).join('\n');
+  const subjectText = `Waitlist: ${data.company} (${data.sites} site${data.sites === 1 ? '' : 's'})`.replace(/[\r\n]/g, ' ');
+
+  // Cloudflare Email Routing (send_email binding)
+  if (env.SEND_EMAIL && env.WAITLIST_TO && env.WAITLIST_FROM) {
+    const b64 = (str) => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
+    const raw = [
+      `From: Full Plate waitlist <${env.WAITLIST_FROM}>`,
+      `To: ${env.WAITLIST_TO}`,
+      `Reply-To: ${data.email}`,
+      `Subject: =?UTF-8?B?${b64(subjectText)}?=`,
+      `Message-ID: <${crypto.randomUUID()}@${env.WAITLIST_FROM.split('@')[1]}>`,
+      `Date: ${new Date().toUTCString()}`,
+      'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=utf-8',
+      'Content-Transfer-Encoding: base64',
+      '',
+      b64(`New waitlist sign-up\n\n${rowsText}\n`).replace(/.{76}/g, '$&\r\n'),
+    ].join('\r\n');
+    try {
+      await env.SEND_EMAIL.send(new EmailMessage(env.WAITLIST_FROM, env.WAITLIST_TO, raw));
+      return reply(true, 200);
+    } catch (err) {
+      console.error('Email Routing send failed', err && err.message);
+      return reply(false, 502, 'Something went wrong sending your details. Please try again.');
+    }
   }
 
   if (!env.RESEND_API_KEY || !env.DEMO_TO_EMAIL || !env.DEMO_FROM_EMAIL) {
