@@ -460,6 +460,9 @@ td.y{color:var(--damson);font-weight:600}
 @media (max-width:1000px){.hero-tabs{left:calc(50% - 75px)}}
 @media (max-width:520px){
   .hero-art{min-height:0}.hero .stat-card{bottom:auto}
+  /* Safari applies a % top to relatively positioned elements, which pushed the phone ~300px down */
+  .hero .phone{top:auto}
+  .hero-grid{gap:32px}
   .hero-tabs{position:relative;left:auto;transform:none;margin-top:18px;width:max-content;max-width:100%;overflow-x:auto}
   .hero-tabs button{padding:8px 11px;font-size:13px}
   .hero .screen{height:520px}
