@@ -31,3 +31,16 @@ WAITLIST_FROM = "waitlist@fullplate.uk"
 #   RESEND_API_KEY   secret
 #   DEMO_TO_EMAIL    where sign-ups go
 #   DEMO_FROM_EMAIL  e.g. "Full Plate <waitlist@fullplate.uk>"
+
+# Branch previews (Workers Builds runs `wrangler preview` for branches other than main).
+# Previews use the same email settings, so a test sign-up on a preview link still reaches hasan@fullplate.uk.
+[previews.vars]
+WAITLIST_TO = "hasan@fullplate.uk"
+WAITLIST_FROM = "waitlist@fullplate.uk"
+
+[[previews.send_email]]
+name = "SEND_EMAIL"
+destination_address = "hasan@fullplate.uk"
+
+[[previews.send_email]]
+name = "SEND_CONFIRM"
