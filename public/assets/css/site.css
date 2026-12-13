@@ -690,3 +690,14 @@ td.y{color:var(--damson);font-weight:600}
 .group-intro .eyebrow{display:block;margin:14px 0 0}
 .group-intro h2{margin-top:6px}
 .numbers.proof{padding:24px 0 8px}
+
+/* Product page: also included line; home: wins and two-card why */
+.also{grid-column:1/-1;font-size:15px;line-height:24px;color:var(--slate);padding:4px 4px 0}
+.also b{color:var(--ink);font-weight:600}
+.also .soon{margin-left:2px}
+.edge.wins h3{margin-top:0}
+.edge.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:560px){.edge.two{grid-template-columns:1fr}}
+.pain-tile p:last-child{margin-bottom:0}
+@media (min-width:621px){.feature-cards{grid-template-columns:repeat(3,1fr)}#switching .feature-cards{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:901px) and (max-width:1100px){.feature-cards{grid-template-columns:repeat(2,1fr)}.feature-cards .fcard:nth-child(3){grid-column:1/-1}}
